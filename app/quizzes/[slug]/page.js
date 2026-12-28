@@ -5,7 +5,7 @@
 // Saves completed attempts into localStorage so Dashboard reflects real history.
 
 import Link from "next/link";
-import { Suspense, use, useEffect, useState } from "react";
+import { Suspense, use, useState } from "react";
 import { quizzes } from "@/data/quizzes";
 import { STORAGE_KEYS, createId, getQuizAttempts, writeStorage } from "@/lib/storage";
 import { calculateQuizResult } from "@/lib/quizUtils";
@@ -16,41 +16,12 @@ import StatusBadge from "@/components/StatusBadge";
 
 const OPTION_LETTERS = ["A", "B", "C", "D"];
 
-function QuizRunnerContent({ paramsPromise }) {
-  const { slug } = use(paramsPromise);
+function QuizRunnerBody({ quiz }) {
   const { user } = useAuth();
-
-  const quiz = quizzes.find((q) => q.slug === slug) || null;
-
   const [answers, setAnswers] = useState({});
   const [missingIds, setMissingIds] = useState([]);
   const [result, setResult] = useState(null);
   const [savedToHistory, setSavedToHistory] = useState(false);
-
-  // Reset state if route slug changes
-  useEffect(() => {
-    setAnswers({});
-    setMissingIds([]);
-    setResult(null);
-    setSavedToHistory(false);
-  }, [slug]);
-
-  if (!quiz) {
-    return (
-      <div className="mx-auto max-w-2xl px-4 py-16 text-center">
-        <h1 className="text-2xl font-bold text-slate-900">Quiz Not Found</h1>
-        <p className="mt-2 text-sm text-slate-600">
-          This quiz does not exist or may have been moved.
-        </p>
-        <Link
-          href="/quizzes"
-          className="mt-6 inline-block rounded-xl bg-indigo-900 px-5 py-2.5 text-sm font-semibold text-white hover:bg-indigo-800"
-        >
-          Back to Quizzes
-        </Link>
-      </div>
-    );
-  }
 
   const answeredCount = Object.keys(answers).length;
   const progressPct = (answeredCount / quiz.questions.length) * 100;
@@ -277,7 +248,32 @@ export default function QuizRunnerPage({ params }) {
         </div>
       }
     >
-      <QuizRunnerContent paramsPromise={params} />
+      <QuizRunnerLoader paramsPromise={params} />
     </Suspense>
   );
+}
+
+function QuizRunnerLoader({ paramsPromise }) {
+  const { slug } = use(paramsPromise);
+  const quiz = quizzes.find((q) => q.slug === slug) || null;
+
+  if (!quiz) {
+    return (
+      <div className="mx-auto max-w-2xl px-4 py-16 text-center">
+        <h1 className="text-2xl font-bold text-slate-900">Quiz Not Found</h1>
+        <p className="mt-2 text-sm text-slate-600">
+          This quiz does not exist or may have been moved.
+        </p>
+        <Link
+          href="/quizzes"
+          className="mt-6 inline-block rounded-xl bg-indigo-900 px-5 py-2.5 text-sm font-semibold text-white hover:bg-indigo-800"
+        >
+          Back to Quizzes
+        </Link>
+      </div>
+    );
+  }
+
+  // key={quiz.slug} resets quiz state automatically when switching quizzes
+  return <QuizRunnerBody key={quiz.slug} quiz={quiz} />;
 }

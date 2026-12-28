@@ -42,9 +42,12 @@ function MaterialsContent() {
   };
 
   useEffect(() => {
-    loadData();
+    const frame = window.requestAnimationFrame(loadData);
     window.addEventListener("ss-storage-updated", loadData);
-    return () => window.removeEventListener("ss-storage-updated", loadData);
+    return () => {
+      window.cancelAnimationFrame(frame);
+      window.removeEventListener("ss-storage-updated", loadData);
+    };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [user?.id]);
 

@@ -21,7 +21,8 @@ function PracticeContent() {
   const [searchQuery, setSearchQuery] = useState("");
 
   useEffect(() => {
-    setSubjects(getSubjects());
+    const frame = window.requestAnimationFrame(() => setSubjects(getSubjects()));
+    return () => window.cancelAnimationFrame(frame);
   }, []);
 
   const subjectNameMap = useMemo(
@@ -33,11 +34,6 @@ function PracticeContent() {
   const availableSubjectSlugs = useMemo(() => {
     return Array.from(new Set(practiceQuestions.map((q) => q.subjectSlug)));
   }, []);
-
-  // Reset topic filter whenever subject changes
-  useEffect(() => {
-    setSelectedTopic("all");
-  }, [selectedSubject]);
 
   const topicsForSubject = useMemo(() => {
     const subset =
@@ -90,7 +86,10 @@ function PracticeContent() {
       <div className="mt-8 grid gap-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm md:grid-cols-3">
         <select
           value={selectedSubject}
-          onChange={(e) => setSelectedSubject(e.target.value)}
+          onChange={(e) => {
+            setSelectedSubject(e.target.value);
+            setSelectedTopic("all");
+          }}
           aria-label="Filter practice questions by subject"
           className="rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 outline-none focus:border-indigo-600"
         >

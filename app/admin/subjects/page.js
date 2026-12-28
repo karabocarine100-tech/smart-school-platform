@@ -30,9 +30,12 @@ export default function AdminSubjectsPage() {
   const loadSubjects = () => setSubjects(getSubjects());
 
   useEffect(() => {
-    loadSubjects();
+    const frame = window.requestAnimationFrame(loadSubjects);
     window.addEventListener("ss-storage-updated", loadSubjects);
-    return () => window.removeEventListener("ss-storage-updated", loadSubjects);
+    return () => {
+      window.cancelAnimationFrame(frame);
+      window.removeEventListener("ss-storage-updated", loadSubjects);
+    };
   }, []);
 
   const handleSubmit = (e) => {

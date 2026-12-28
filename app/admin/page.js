@@ -36,9 +36,12 @@ export default function AdminOverviewPage() {
   };
 
   useEffect(() => {
-    loadData();
+    const frame = window.requestAnimationFrame(loadData);
     window.addEventListener("ss-storage-updated", loadData);
-    return () => window.removeEventListener("ss-storage-updated", loadData);
+    return () => {
+      window.cancelAnimationFrame(frame);
+      window.removeEventListener("ss-storage-updated", loadData);
+    };
   }, []);
 
   const verifiedCount = data.materials.filter((m) => m.status === "Admin verified").length;

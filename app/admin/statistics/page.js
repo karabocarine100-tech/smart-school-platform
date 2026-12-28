@@ -36,9 +36,12 @@ export default function AdminStatisticsPage() {
   };
 
   useEffect(() => {
-    load();
+    const frame = window.requestAnimationFrame(load);
     window.addEventListener("ss-storage-updated", load);
-    return () => window.removeEventListener("ss-storage-updated", load);
+    return () => {
+      window.cancelAnimationFrame(frame);
+      window.removeEventListener("ss-storage-updated", load);
+    };
   }, []);
 
   const generalCount = state.subjects.filter((s) => s.category === "General Subjects").length;

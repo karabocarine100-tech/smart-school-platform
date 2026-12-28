@@ -5,6 +5,7 @@
 // SECURITY REMINDER: This client-side role check demonstrates navigation and UI
 // protection only. Real production apps MUST enforce admin checks on the server.
 
+import { Suspense } from "react";
 import Link from "next/link";
 import { useAuth } from "@/components/AuthProvider";
 import AdminSidebar from "@/components/AdminSidebar";
@@ -64,7 +65,9 @@ export default function AdminLayout({ children }) {
   return (
     <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
       <div className="flex flex-col gap-6 lg:flex-row">
-        <AdminSidebar />
+        <Suspense fallback={<div className="h-64 w-full shrink-0 rounded-2xl border border-slate-200 bg-white lg:w-64" />}>
+          <AdminSidebar />
+        </Suspense>
         <div className="min-w-0 flex-1">{children}</div>
       </div>
     </div>

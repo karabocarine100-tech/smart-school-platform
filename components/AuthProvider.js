@@ -46,11 +46,12 @@ export function AuthProvider({ children }) {
   }, []);
 
   useEffect(() => {
-    syncSession();
+    const frame = window.requestAnimationFrame(syncSession);
     const handleStorageChange = () => syncSession();
     window.addEventListener("ss-storage-updated", handleStorageChange);
     window.addEventListener("storage", handleStorageChange);
     return () => {
+      window.cancelAnimationFrame(frame);
       window.removeEventListener("ss-storage-updated", handleStorageChange);
       window.removeEventListener("storage", handleStorageChange);
     };

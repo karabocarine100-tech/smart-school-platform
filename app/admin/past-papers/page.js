@@ -35,9 +35,12 @@ export default function AdminPastPapersPage() {
   };
 
   useEffect(() => {
-    loadData();
+    const frame = window.requestAnimationFrame(loadData);
     window.addEventListener("ss-storage-updated", loadData);
-    return () => window.removeEventListener("ss-storage-updated", loadData);
+    return () => {
+      window.cancelAnimationFrame(frame);
+      window.removeEventListener("ss-storage-updated", loadData);
+    };
   }, []);
 
   const subjectNameMap = useMemo(

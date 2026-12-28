@@ -16,8 +16,8 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className="h-full antialiased">
-      <body className="flex min-h-full flex-col bg-slate-50 text-slate-900">
+    <html lang="en" className="h-full antialiased" suppressHydrationWarning>
+      <body className="flex min-h-full flex-col bg-slate-50 text-slate-900" suppressHydrationWarning>
         <AuthProvider>
           <Suspense fallback={<div className="h-16 border-b border-slate-200 bg-white" />}>
             <Navbar />

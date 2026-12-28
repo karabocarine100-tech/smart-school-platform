@@ -7,8 +7,17 @@
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { useState } from "react";
+import { useState, useSyncExternalStore } from "react";
 import { useAuth } from "@/components/AuthProvider";
+
+const emptySubscribe = () => () => {};
+function useIsClient() {
+  return useSyncExternalStore(
+    emptySubscribe,
+    () => true,
+    () => false
+  );
+}
 
 const PRIMARY_LINKS = [
   { href: "/", label: "Home" },
@@ -23,6 +32,8 @@ export default function Navbar() {
   const pathname = usePathname();
   const router = useRouter();
   const { user, logout, isReady } = useAuth();
+  const isClient = useIsClient();
+  const currentUser = isClient ? user : null;
   const [menuOpen, setMenuOpen] = useState(false);
 
   const isActive = (href) => {
@@ -72,17 +83,17 @@ export default function Navbar() {
               {link.label}
             </Link>
           ))}
-          {user?.role === "student" && (
+          {currentUser?.role === "student" && (
             <Link href="/dashboard" className={navLinkClass("/dashboard")}>
               Dashboard
             </Link>
           )}
-          {user?.role === "admin" && (
+          {currentUser?.role === "admin" && (
             <Link href="/admin" className={navLinkClass("/admin")}>
               Admin
             </Link>
           )}
-          {!user && (
+          {!currentUser && (
             <Link href="/dashboard" className={navLinkClass("/dashboard")}>
               Dashboard
             </Link>
@@ -91,12 +102,12 @@ export default function Navbar() {
 
         {/* Desktop Auth Actions */}
         <div className="hidden items-center gap-2 lg:flex">
-          {!isReady ? (
+          {!isClient || !isReady ? (
             <div className="h-9 w-24 animate-pulse rounded-lg bg-slate-100" />
-          ) : user ? (
+          ) : currentUser ? (
             <>
               <span className="hidden rounded-full bg-slate-100 px-3 py-1 text-xs font-medium text-slate-700 xl:inline-flex">
-                {user.fullName} · {user.role === "admin" ? "Admin" : "Student"}
+                {currentUser.fullName} · {currentUser.role === "admin" ? "Admin" : "Student"}
               </span>
               <button
                 type="button"
@@ -162,19 +173,19 @@ export default function Navbar() {
               </Link>
             ))}
             <Link
-              href={user?.role === "admin" ? "/admin" : "/dashboard"}
+              href={currentUser?.role === "admin" ? "/admin" : "/dashboard"}
               onClick={() => setMenuOpen(false)}
-              className={navLinkClass(user?.role === "admin" ? "/admin" : "/dashboard")}
+              className={navLinkClass(currentUser?.role === "admin" ? "/admin" : "/dashboard")}
             >
-              {user?.role === "admin" ? "Admin Dashboard" : "Dashboard"}
+              {currentUser?.role === "admin" ? "Admin Dashboard" : "Dashboard"}
             </Link>
           </div>
           <div className="mt-3 flex flex-col gap-2 border-t border-slate-200 pt-3">
-            {user ? (
+            {currentUser ? (
               <>
                 <p className="px-2 text-xs font-medium text-slate-600">
-                  Signed in as <span className="font-semibold text-slate-900">{user.fullName}</span> (
-                  {user.role})
+                  Signed in as <span className="font-semibold text-slate-900">{currentUser.fullName}</span> (
+                  {currentUser.role})
                 </p>
                 <button
                   type="button"

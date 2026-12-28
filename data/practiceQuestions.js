@@ -1,5 +1,5 @@
 // data/practiceQuestions.js
-// Predefined Practice Questions (Section C).
+// Predefined Practice Questions with Easy / Medium / Hard difficulty labels.
 // Meets the compulsory rule: at least TWO subjects with at least TEN questions each
 // (Mathematics: 12, JavaScript Fundamentals: 12, Python Programming: 10).
 // Every item is labeled "AI-generated" so it is never confused with official NESA exams.
@@ -8,6 +8,7 @@ export const practiceQuestions = [
   // ===================== MATHEMATICS (12 QUESTIONS) =====================
   {
     id: "prac-math-1",
+    difficulty: "Easy",
     subjectSlug: "mathematics",
     topic: "Linear and Quadratic Equations",
     question: "Solve for x: 3x - 7 = 14",
@@ -18,6 +19,7 @@ export const practiceQuestions = [
   },
   {
     id: "prac-math-2",
+    difficulty: "Medium",
     subjectSlug: "mathematics",
     topic: "Linear and Quadratic Equations",
     question: "Which of the following is the factored form of x² - 9?",
@@ -28,6 +30,7 @@ export const practiceQuestions = [
   },
   {
     id: "prac-math-3",
+    difficulty: "Hard",
     subjectSlug: "mathematics",
     topic: "Linear and Quadratic Equations",
     question: "If a quadratic equation has a discriminant b² - 4ac = 0, how many distinct real roots does it have?",
@@ -38,6 +41,7 @@ export const practiceQuestions = [
   },
   {
     id: "prac-math-4",
+    difficulty: "Medium",
     subjectSlug: "mathematics",
     topic: "Linear and Quadratic Equations",
     question: "Solve x² - 5x + 6 = 0.",
@@ -48,6 +52,7 @@ export const practiceQuestions = [
   },
   {
     id: "prac-math-5",
+    difficulty: "Medium",
     subjectSlug: "mathematics",
     topic: "Functions and Graphs",
     question: "What is the slope (gradient) of the line passing through (1, 2) and (3, 8)?",
@@ -58,6 +63,7 @@ export const practiceQuestions = [
   },
   {
     id: "prac-math-6",
+    difficulty: "Easy",
     subjectSlug: "mathematics",
     topic: "Functions and Graphs",
     question: "What is the y-intercept of the line y = -2x + 5?",
@@ -68,6 +74,7 @@ export const practiceQuestions = [
   },
   {
     id: "prac-math-7",
+    difficulty: "Easy",
     subjectSlug: "mathematics",
     topic: "Functions and Graphs",
     question: "If f(x) = 2x² - 3, what is f(4)?",
@@ -78,6 +85,7 @@ export const practiceQuestions = [
   },
   {
     id: "prac-math-8",
+    difficulty: "Easy",
     subjectSlug: "mathematics",
     topic: "Exponents and Logarithms",
     question: "Simplify: 2³ × 2⁴",
@@ -88,6 +96,7 @@ export const practiceQuestions = [
   },
   {
     id: "prac-math-9",
+    difficulty: "Medium",
     subjectSlug: "mathematics",
     topic: "Exponents and Logarithms",
     question: "What is the value of log₁₀(1000)?",
@@ -98,6 +107,7 @@ export const practiceQuestions = [
   },
   {
     id: "prac-math-10",
+    difficulty: "Easy",
     subjectSlug: "mathematics",
     topic: "Exponents and Logarithms",
     question: "What is the value of any non-zero number raised to the power of 0 (a⁰)?",
@@ -108,6 +118,7 @@ export const practiceQuestions = [
   },
   {
     id: "prac-math-11",
+    difficulty: "Easy",
     subjectSlug: "mathematics",
     topic: "Trigonometry and Probability",
     question: "In a right-angled triangle, sin(θ) equals:",
@@ -123,6 +134,7 @@ export const practiceQuestions = [
   },
   {
     id: "prac-math-12",
+    difficulty: "Easy",
     subjectSlug: "mathematics",
     topic: "Trigonometry and Probability",
     question: "A fair 6-sided die is rolled once. What is the probability of rolling an even number?",
@@ -135,6 +147,7 @@ export const practiceQuestions = [
   // ===================== JAVASCRIPT FUNDAMENTALS (12 QUESTIONS) =====================
   {
     id: "prac-js-1",
+    difficulty: "Easy",
     subjectSlug: "javascript",
     topic: "Variables, Data Types and Operators",
     question: "Which keyword declares a variable that cannot be reassigned?",
@@ -145,6 +158,7 @@ export const practiceQuestions = [
   },
   {
     id: "prac-js-2",
+    difficulty: "Medium",
     subjectSlug: "javascript",
     topic: "Variables, Data Types and Operators",
     question: "What does 5 === '5' evaluate to in JavaScript?",
@@ -155,6 +169,7 @@ export const practiceQuestions = [
   },
   {
     id: "prac-js-3",
+    difficulty: "Hard",
     subjectSlug: "javascript",
     topic: "Variables, Data Types and Operators",
     question: "What is the result of typeof null in JavaScript?",
@@ -165,6 +180,7 @@ export const practiceQuestions = [
   },
   {
     id: "prac-js-4",
+    difficulty: "Medium",
     subjectSlug: "javascript",
     topic: "Functions, Scope and Control Flow",
     question: "Which statement correctly writes an arrow function that doubles a number x?",
@@ -180,6 +196,7 @@ export const practiceQuestions = [
   },
   {
     id: "prac-js-5",
+    difficulty: "Medium",
     subjectSlug: "javascript",
     topic: "Functions, Scope and Control Flow",
     question: "Which scope applies to variables declared with let inside an if block?",
@@ -190,6 +207,7 @@ export const practiceQuestions = [
   },
   {
     id: "prac-js-6",
+    difficulty: "Easy",
     subjectSlug: "javascript",
     topic: "Functions, Scope and Control Flow",
     question: "What does a function return if it has no return statement?",
@@ -200,6 +218,7 @@ export const practiceQuestions = [
   },
   {
     id: "prac-js-7",
+    difficulty: "Easy",
     subjectSlug: "javascript",
     topic: "Arrays, Objects and Array Methods",
     question: "Which array method creates a new array containing only items that pass a test?",
@@ -210,6 +229,7 @@ export const practiceQuestions = [
   },
   {
     id: "prac-js-8",
+    difficulty: "Medium",
     subjectSlug: "javascript",
     topic: "Arrays, Objects and Array Methods",
     question: "What does [1, 2, 3].map(n => n + 1) return?",
@@ -220,6 +240,7 @@ export const practiceQuestions = [
   },
   {
     id: "prac-js-9",
+    difficulty: "Easy",
     subjectSlug: "javascript",
     topic: "Arrays, Objects and Array Methods",
     question: "How do you access the property 'name' on an object called student?",
@@ -230,6 +251,7 @@ export const practiceQuestions = [
   },
   {
     id: "prac-js-10",
+    difficulty: "Medium",
     subjectSlug: "javascript",
     topic: "DOM Events and localStorage",
     question: "Which method prevents a form from reloading the page when submitted?",
@@ -245,6 +267,7 @@ export const practiceQuestions = [
   },
   {
     id: "prac-js-11",
+    difficulty: "Medium",
     subjectSlug: "javascript",
     topic: "DOM Events and localStorage",
     question: "Why do we call JSON.stringify() before saving an array in localStorage?",
@@ -260,6 +283,7 @@ export const practiceQuestions = [
   },
   {
     id: "prac-js-12",
+    difficulty: "Easy",
     subjectSlug: "javascript",
     topic: "DOM Events and localStorage",
     question: "Which method converts a JSON string from localStorage back into a JavaScript object?",
@@ -272,6 +296,7 @@ export const practiceQuestions = [
   // ===================== PYTHON PROGRAMMING (10 QUESTIONS) =====================
   {
     id: "prac-py-1",
+    difficulty: "Easy",
     subjectSlug: "python",
     topic: "Python Syntax and Data Types",
     question: "Which function displays output to the console in Python?",
@@ -282,6 +307,7 @@ export const practiceQuestions = [
   },
   {
     id: "prac-py-2",
+    difficulty: "Easy",
     subjectSlug: "python",
     topic: "Python Syntax and Data Types",
     question: "Which symbol starts a single-line comment in Python?",
@@ -292,6 +318,7 @@ export const practiceQuestions = [
   },
   {
     id: "prac-py-3",
+    difficulty: "Medium",
     subjectSlug: "python",
     topic: "Python Syntax and Data Types",
     question: "What data type does input() always return in Python 3?",
@@ -302,6 +329,7 @@ export const practiceQuestions = [
   },
   {
     id: "prac-py-4",
+    difficulty: "Easy",
     subjectSlug: "python",
     topic: "Conditionals and Loops",
     question: "Which keyword is used for 'else if' in Python?",
@@ -312,6 +340,7 @@ export const practiceQuestions = [
   },
   {
     id: "prac-py-5",
+    difficulty: "Medium",
     subjectSlug: "python",
     topic: "Conditionals and Loops",
     question: "How many times does the loop `for i in range(5):` run?",
@@ -322,6 +351,7 @@ export const practiceQuestions = [
   },
   {
     id: "prac-py-6",
+    difficulty: "Easy",
     subjectSlug: "python",
     topic: "Conditionals and Loops",
     question: "How does Python group code blocks inside loops and functions?",
@@ -332,6 +362,7 @@ export const practiceQuestions = [
   },
   {
     id: "prac-py-7",
+    difficulty: "Easy",
     subjectSlug: "python",
     topic: "Functions, Lists and Dictionaries",
     question: "Which keyword defines a function in Python?",
@@ -342,6 +373,7 @@ export const practiceQuestions = [
   },
   {
     id: "prac-py-8",
+    difficulty: "Easy",
     subjectSlug: "python",
     topic: "Functions, Lists and Dictionaries",
     question: "How do you get the number of items in a Python list called items?",
@@ -352,6 +384,7 @@ export const practiceQuestions = [
   },
   {
     id: "prac-py-9",
+    difficulty: "Easy",
     subjectSlug: "python",
     topic: "Functions, Lists and Dictionaries",
     question: "Which data structure stores key-value pairs in Python?",
@@ -362,6 +395,7 @@ export const practiceQuestions = [
   },
   {
     id: "prac-py-10",
+    difficulty: "Medium",
     subjectSlug: "python",
     topic: "Functions, Lists and Dictionaries",
     question: "What does items[-1] return for a non-empty Python list?",
@@ -374,6 +408,7 @@ export const practiceQuestions = [
   // ===================== STARTER SETS FOR OTHER SUBJECTS =====================
   {
     id: "prac-eng-1",
+    difficulty: "Medium",
     subjectSlug: "english",
     topic: "Grammar and Verb Tenses",
     question: "Choose the correct verb: 'Neither the teacher nor the students ___ late today.'",
@@ -384,6 +419,7 @@ export const practiceQuestions = [
   },
   {
     id: "prac-eng-2",
+    difficulty: "Medium",
     subjectSlug: "english",
     topic: "Grammar and Verb Tenses",
     question: "Which sentence uses the past perfect tense correctly?",
@@ -399,6 +435,7 @@ export const practiceQuestions = [
   },
   {
     id: "prac-eng-3",
+    difficulty: "Easy",
     subjectSlug: "english",
     topic: "Formal and Essay Writing",
     question: "Which closing is most appropriate for a formal letter when you know the recipient's name?",
@@ -409,6 +446,7 @@ export const practiceQuestions = [
   },
   {
     id: "prac-phy-1",
+    difficulty: "Medium",
     subjectSlug: "physics",
     topic: "Newton's Laws and Forces",
     question: "What force is required to accelerate a 4 kg object at 3 m/s²?",
@@ -419,6 +457,7 @@ export const practiceQuestions = [
   },
   {
     id: "prac-phy-2",
+    difficulty: "Medium",
     subjectSlug: "physics",
     topic: "Electricity and Ohm's Law",
     question: "Using Ohm's Law (V = I × R), find the current when V = 12 V and R = 4 Ω.",
@@ -429,6 +468,7 @@ export const practiceQuestions = [
   },
   {
     id: "prac-phy-3",
+    difficulty: "Easy",
     subjectSlug: "physics",
     topic: "Kinematics and Linear Motion",
     question: "What is the SI unit of velocity?",
@@ -439,6 +479,7 @@ export const practiceQuestions = [
   },
   {
     id: "prac-web-1",
+    difficulty: "Easy",
     subjectSlug: "website-development",
     topic: "Semantic HTML5 Structure",
     question: "Which HTML tag should contain the primary unique content of a webpage?",
@@ -449,6 +490,7 @@ export const practiceQuestions = [
   },
   {
     id: "prac-web-2",
+    difficulty: "Medium",
     subjectSlug: "website-development",
     topic: "CSS Flexbox and Grid",
     question: "In CSS Flexbox, which property aligns items horizontally along the main axis (when flex-direction is row)?",
@@ -459,6 +501,7 @@ export const practiceQuestions = [
   },
   {
     id: "prac-web-3",
+    difficulty: "Easy",
     subjectSlug: "website-development",
     topic: "Responsive Design and Media Queries",
     question: "What is the main advantage of a mobile-first CSS approach?",
@@ -474,6 +517,7 @@ export const practiceQuestions = [
   },
   {
     id: "prac-react-1",
+    difficulty: "Easy",
     subjectSlug: "react",
     topic: "Components, JSX and Props",
     question: "How are props passed from a parent component to a child component in React?",
@@ -489,6 +533,7 @@ export const practiceQuestions = [
   },
   {
     id: "prac-react-2",
+    difficulty: "Easy",
     subjectSlug: "react",
     topic: "State and Event Handling",
     question: "Which React hook lets a functional component store and update changing UI state?",
@@ -499,6 +544,7 @@ export const practiceQuestions = [
   },
   {
     id: "prac-react-3",
+    difficulty: "Medium",
     subjectSlug: "react",
     topic: "Effects and Conditional Rendering",
     question: "When does useEffect(() => { ... }, []) run?",
@@ -510,6 +556,226 @@ export const practiceQuestions = [
     ],
     correctAnswer: 1,
     explanation: "An empty dependency array [] tells React to run the effect once after initial mount.",
+    sourceLabel: "AI-generated",
+  },
+
+  // ===================== BASIC GRAPHIC DESIGN (3 STARTER QUESTIONS) =====================
+  {
+    id: "prac-gd-1",
+    difficulty: "Easy",
+    subjectSlug: "graphic-design",
+    topic: "Principles of Visual Design",
+    question: "Which principle groups related items close together so they read as one visual unit?",
+    options: ["Contrast", "Proximity", "Alignment", "Repetition"],
+    correctAnswer: 1,
+    explanation: "Proximity places related items near each other and separates unrelated groups with white space.",
+    sourceLabel: "AI-generated",
+  },
+  {
+    id: "prac-gd-2",
+    difficulty: "Easy",
+    subjectSlug: "graphic-design",
+    topic: "Color Theory and Contrast",
+    question: "Which color scheme uses colors directly opposite each other on the color wheel?",
+    options: ["Monochromatic", "Analogous", "Complementary", "Neutral"],
+    correctAnswer: 2,
+    explanation: "Complementary colors sit opposite each other (e.g. blue and orange) and create strong contrast.",
+    sourceLabel: "AI-generated",
+  },
+  {
+    id: "prac-gd-3",
+    difficulty: "Easy",
+    subjectSlug: "graphic-design",
+    topic: "Typography and Hierarchy",
+    question: "Why should a poster title be larger and bolder than the body text?",
+    options: [
+      "To fill empty space",
+      "To reduce printing cost",
+      "To establish visual hierarchy and guide the reader's eye",
+      "To hide spelling errors",
+    ],
+    correctAnswer: 2,
+    explanation: "Size and weight create visual hierarchy so viewers know what to read first.",
+    sourceLabel: "AI-generated",
+  },
+
+  // ===================== UI/UX DESIGN (3 STARTER QUESTIONS) =====================
+  {
+    id: "prac-ux-1",
+    difficulty: "Easy",
+    subjectSlug: "ui-ux-design",
+    topic: "User Research and Personas",
+    question: "What is the main purpose of creating a user persona during research?",
+    options: [
+      "To choose a brand font",
+      "To represent a typical user's goals, needs, and pain points",
+      "To write server-side code",
+      "To replace usability testing completely",
+    ],
+    correctAnswer: 1,
+    explanation: "A persona summarises real user characteristics so design decisions stay focused on the learner's needs.",
+    sourceLabel: "AI-generated",
+  },
+  {
+    id: "prac-ux-2",
+    difficulty: "Easy",
+    subjectSlug: "ui-ux-design",
+    topic: "Wireframing and Prototyping",
+    question: "Which wireframe type is best for checking page flow quickly before visual styling?",
+    options: [
+      "A high-fidelity prototype with final colors",
+      "A low-fidelity sketch of boxes and labels",
+      "Production-ready CSS",
+      "A compiled mobile app build",
+    ],
+    correctAnswer: 1,
+    explanation: "Low-fidelity wireframes are fast to change, so navigation problems are caught before coding.",
+    sourceLabel: "AI-generated",
+  },
+  {
+    id: "prac-ux-3",
+    difficulty: "Medium",
+    subjectSlug: "ui-ux-design",
+    topic: "Usability and Accessibility",
+    question: "Which practice best supports keyboard-only users?",
+    options: [
+      "Using only color to show errors",
+      "Removing all form labels",
+      "Providing clear visible focus outlines and a logical tab order",
+      "Disabling form validation",
+    ],
+    correctAnswer: 2,
+    explanation: "Visible focus indicators and sensible tab order let keyboard users see where they are and move predictably.",
+    sourceLabel: "AI-generated",
+  },
+
+  // ===================== NODE.JS DEVELOPMENT (3 STARTER QUESTIONS) =====================
+  {
+    id: "prac-node-1",
+    difficulty: "Easy",
+    subjectSlug: "nodejs",
+    topic: "Node.js Runtime and Modules",
+    question: "What lets Node.js run JavaScript outside a web browser?",
+    options: [
+      "The HTML DOM",
+      "The V8 JavaScript runtime together with server-side APIs",
+      "The CSS parser",
+      "The browser localStorage API",
+    ],
+    correctAnswer: 1,
+    explanation: "Node.js embeds Chrome's V8 engine and adds server capabilities such as file and network access.",
+    sourceLabel: "AI-generated",
+  },
+  {
+    id: "prac-node-2",
+    difficulty: "Easy",
+    subjectSlug: "nodejs",
+    topic: "HTTP Requests and REST APIs",
+    question: "Which HTTP method normally retrieves data without modifying it?",
+    options: ["POST", "PUT", "GET", "DELETE"],
+    correctAnswer: 2,
+    explanation: "GET is a safe, read-only request method; POST creates, PUT updates, and DELETE removes resources.",
+    sourceLabel: "AI-generated",
+  },
+  {
+    id: "prac-node-3",
+    difficulty: "Hard",
+    subjectSlug: "nodejs",
+    topic: "Environment Variables and Security Basics",
+    question: "Where should secret API keys be stored in a Node.js project?",
+    options: [
+      "Committed directly in app.js",
+      "In a .env file excluded from Git and read only on the server",
+      "Inside a client-side React component",
+      "In a public JSON file served to browsers",
+    ],
+    correctAnswer: 1,
+    explanation: "Server-side environment variables keep secrets out of source control and away from browser downloads.",
+    sourceLabel: "AI-generated",
+  },
+
+  // ===================== DATA STRUCTURES AND ALGORITHMS (3 STARTER QUESTIONS) =====================
+  {
+    id: "prac-dsa-1",
+    difficulty: "Easy",
+    subjectSlug: "data-structures",
+    topic: "Arrays, Stacks and Queues",
+    question: "Which data structure follows LIFO (Last In, First Out) order?",
+    options: ["Queue", "Stack", "Sorted array", "Dictionary"],
+    correctAnswer: 1,
+    explanation: "A stack removes the most recently added item first, like a stack of plates.",
+    sourceLabel: "AI-generated",
+  },
+  {
+    id: "prac-dsa-2",
+    difficulty: "Medium",
+    subjectSlug: "data-structures",
+    topic: "Searching Algorithms",
+    question: "What must be true before binary search can be used on a list?",
+    options: [
+      "The list must be sorted",
+      "The list must contain only strings",
+      "The list must be empty",
+      "The list must have an even number of items",
+    ],
+    correctAnswer: 0,
+    explanation: "Binary search discards half the remaining range each step, which only works on sorted data.",
+    sourceLabel: "AI-generated",
+  },
+  {
+    id: "prac-dsa-3",
+    difficulty: "Easy",
+    subjectSlug: "data-structures",
+    topic: "Sorting and Time Complexity",
+    question: "Which Big O notation describes linear search in the worst case?",
+    options: ["O(1)", "O(log n)", "O(n)", "O(n²)"],
+    correctAnswer: 2,
+    explanation: "Linear search may inspect every one of the n items, so its worst-case time is O(n).",
+    sourceLabel: "AI-generated",
+  },
+
+  // ===================== MOBILE APPLICATION DEVELOPMENT (3 STARTER QUESTIONS) =====================
+  {
+    id: "prac-mob-1",
+    difficulty: "Easy",
+    subjectSlug: "mobile-development",
+    topic: "Mobile Platforms and Frameworks",
+    question: "What is a common benefit of a cross-platform framework such as React Native?",
+    options: [
+      "Sharing much of the code across Android and iOS",
+      "Removing the need for any UI design",
+      "Guaranteeing offline access automatically",
+      "Eliminating all testing",
+    ],
+    correctAnswer: 0,
+    explanation: "Cross-platform tools let teams reuse one codebase for multiple mobile operating systems.",
+    sourceLabel: "AI-generated",
+  },
+  {
+    id: "prac-mob-2",
+    difficulty: "Medium",
+    subjectSlug: "mobile-development",
+    topic: "Touch-Friendly Navigation and UI",
+    question: "What is a recommended minimum height for a tappable mobile button?",
+    options: ["16 px", "24 px", "44 px", "120 px"],
+    correctAnswer: 2,
+    explanation: "Around 44 px gives most users a comfortable touch target and reduces accidental taps.",
+    sourceLabel: "AI-generated",
+  },
+  {
+    id: "prac-mob-3",
+    difficulty: "Medium",
+    subjectSlug: "mobile-development",
+    topic: "Local Storage and App Lifecycle",
+    question: "Why should a mobile app cache lightweight study data locally?",
+    options: [
+      "To make the screen brighter",
+      "So key content stays readable when connectivity is weak",
+      "To hide navigation buttons",
+      "To increase font sizes automatically",
+    ],
+    correctAnswer: 1,
+    explanation: "Local caching keeps essential notes available during slow or temporarily offline connections.",
     sourceLabel: "AI-generated",
   },
 ];

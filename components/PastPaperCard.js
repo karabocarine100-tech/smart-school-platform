@@ -1,5 +1,5 @@
 // components/PastPaperCard.js
-// Reusable card for past examination papers (Section B).
+// Reusable card for past examination papers.
 // Clearly distinguishes placeholder templates from verified official PDFs.
 
 import StatusBadge from "@/components/StatusBadge";

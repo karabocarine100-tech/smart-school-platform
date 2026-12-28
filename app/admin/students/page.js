@@ -4,7 +4,15 @@
 // Admin Student Management: View, search, edit, and remove registered student accounts.
 
 import { useEffect, useMemo, useState } from "react";
-import { STORAGE_KEYS, getUsers, getQuizAttempts, writeStorage } from "@/lib/storage";
+import {
+  STORAGE_KEYS,
+  getUsers,
+  getQuizAttempts,
+  getCompletedMaterialsMap,
+  readStorage,
+  writeStorage,
+  removeStorage,
+} from "@/lib/storage";
 import { formatDate } from "@/lib/quizUtils";
 import { validateEmail } from "@/lib/validation";
 import ConfirmModal from "@/components/ConfirmModal";
@@ -59,13 +67,21 @@ export default function AdminStudentsPage() {
       setEditError(emailErr);
       return;
     }
+    const normalizedEmail = editingStudent.email.trim().toLowerCase();
+    const duplicate = users.some(
+      (u) => u.id !== editingStudent.id && u.email.toLowerCase() === normalizedEmail
+    );
+    if (duplicate) {
+      setEditError("Another account already uses this email address.");
+      return;
+    }
 
     const updated = users.map((u) =>
       u.id === editingStudent.id
         ? {
             ...u,
             fullName: editingStudent.fullName.trim(),
-            email: editingStudent.email.trim().toLowerCase(),
+            email: normalizedEmail,
             studentClass: editingStudent.studentClass.trim(),
           }
         : u
@@ -77,11 +93,24 @@ export default function AdminStudentsPage() {
 
   const handleConfirmDelete = () => {
     if (!deleteTarget) return;
+    const removedId = deleteTarget.id;
     writeStorage(
       STORAGE_KEYS.USERS,
-      users.filter((u) => u.id !== deleteTarget.id)
+      users.filter((u) => u.id !== removedId)
     );
-    setFeedback(`Removed student account "${deleteTarget.fullName}".`);
+    // Clean up progress data so removed students do not leave orphaned records.
+    writeStorage(
+      STORAGE_KEYS.QUIZ_ATTEMPTS,
+      attempts.filter((a) => a.userId !== removedId)
+    );
+    const completedMap = getCompletedMaterialsMap();
+    if (completedMap[removedId]) {
+      const { [removedId]: _removed, ...remainingCompleted } = completedMap;
+      writeStorage(STORAGE_KEYS.COMPLETED_MATERIALS, remainingCompleted);
+    }
+    const session = readStorage(STORAGE_KEYS.SESSION, null);
+    if (session && session.id === removedId) removeStorage(STORAGE_KEYS.SESSION);
+    setFeedback(`Removed student account "${deleteTarget.fullName}" and saved progress.`);
     setDeleteTarget(null);
   };
 

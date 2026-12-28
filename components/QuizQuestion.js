@@ -1,8 +1,10 @@
 "use client";
 
 // components/QuizQuestion.js
-// Section D component: captures a student's selected option WITHOUT revealing
-// the answer immediately. Marking happens only when the full quiz is submitted.
+// Captures a student's selected option WITHOUT revealing the answer immediately.
+// Marking happens only when the full quiz is submitted.
+
+import DifficultyBadge from "@/components/DifficultyBadge";
 
 const OPTION_LETTERS = ["A", "B", "C", "D"];
 
@@ -24,6 +26,11 @@ export default function QuizQuestion({
           {index + 1}
         </span>
         <div className="flex-1">
+          {question.difficulty && (
+            <div className="mb-2">
+              <DifficultyBadge level={question.difficulty} />
+            </div>
+          )}
           <h3 className="text-base font-semibold text-slate-900">{question.question}</h3>
 
           <div className="mt-4 grid gap-2.5 sm:grid-cols-2">

@@ -10,6 +10,8 @@ const ADMIN_LINKS = [
   { href: "/admin", label: "Overview" },
   { href: "/admin/subjects", label: "Subject Management" },
   { href: "/admin/materials", label: "Learning Materials" },
+  { href: "/admin/practice-questions", label: "Practice Questions" },
+  { href: "/admin/quizzes", label: "Quizzes" },
   { href: "/admin/past-papers", label: "Past Papers" },
   { href: "/admin/students", label: "Student Management" },
   { href: "/admin/statistics", label: "Platform Statistics" },

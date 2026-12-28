@@ -1,11 +1,12 @@
 "use client";
 
 // components/PracticeQuestion.js
-// Section C component: gives IMMEDIATE feedback, highlights the correct answer,
+// Gives IMMEDIATE feedback, highlights the correct answer,
 // and shows a simple explanation right after a student picks an option.
 
 import { useState } from "react";
 import StatusBadge from "@/components/StatusBadge";
+import DifficultyBadge from "@/components/DifficultyBadge";
 
 const OPTION_LETTERS = ["A", "B", "C", "D"];
 
@@ -23,6 +24,7 @@ export default function PracticeQuestion({ question, index, subjectName }) {
           </span>
           {subjectName && <StatusBadge label={subjectName} tone="indigo" />}
           <StatusBadge label={question.topic} tone="slate" />
+          <DifficultyBadge level={question.difficulty} />
         </div>
         <StatusBadge label={question.sourceLabel || "AI-generated"} tone="amber" />
       </div>

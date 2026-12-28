@@ -27,7 +27,22 @@ const EMPTY_FORM = {
   fileUrl: SAMPLE_FILES[0].url,
   fileName: SAMPLE_FILES[0].name,
   curriculumFlag: "",
+  referencesText: "",
 };
+
+function parseReferences(text = "") {
+  return text
+    .split("\n")
+    .map((line) => line.trim())
+    .filter(Boolean)
+    .map((line) => {
+      const [titlePart, ...urlParts] = line.split("|");
+      const url = (urlParts.join("|") || titlePart).trim();
+      const title = urlParts.length > 0 ? titlePart.trim() : url;
+      return { title, url };
+    })
+    .filter((ref) => /^https?:\/\//i.test(ref.url));
+}
 
 export default function AdminMaterialsPage() {
   const [subjects, setSubjects] = useState([]);
@@ -80,6 +95,7 @@ export default function AdminMaterialsPage() {
               fileUrl: form.fileUrl.trim(),
               fileName: form.fileName.trim() || "study-notes.pdf",
               curriculumFlag: form.curriculumFlag.trim(),
+              references: parseReferences(form.referencesText),
             }
           : m
       );
@@ -98,6 +114,7 @@ export default function AdminMaterialsPage() {
         fileUrl: form.fileUrl.trim(),
         fileName: form.fileName.trim() || "study-notes.pdf",
         curriculumFlag: form.curriculumFlag.trim(),
+        references: parseReferences(form.referencesText),
         uploadedAt: new Date().toISOString(),
       };
       writeStorage(STORAGE_KEYS.MATERIALS, [newItem, ...materials]);
@@ -131,6 +148,9 @@ export default function AdminMaterialsPage() {
       fileUrl: item.fileUrl || "",
       fileName: item.fileName || "",
       curriculumFlag: item.curriculumFlag || "",
+      referencesText: (item.references || [])
+        .map((ref) => `${ref.title} | ${ref.url}`)
+        .join("\n"),
     });
     setErrors({});
     setFeedback("");
@@ -239,11 +259,17 @@ export default function AdminMaterialsPage() {
             <input
               id="mat-topic"
               type="text"
+              list="subject-topic-options"
               value={form.topic}
               onChange={(e) => setForm((p) => ({ ...p, topic: e.target.value }))}
               placeholder="Topic name"
               className="mt-1 w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm text-slate-900 outline-none focus:border-indigo-600"
             />
+            <datalist id="subject-topic-options">
+              {(subjects.find((s) => s.slug === form.subjectSlug)?.topics || []).map((t) => (
+                <option key={t.id || t.title} value={t.title} />
+              ))}
+            </datalist>
             {errors.topic && <p className="mt-1 text-xs text-rose-600">{errors.topic}</p>}
           </div>
 
@@ -303,6 +329,20 @@ export default function AdminMaterialsPage() {
             value={form.content}
             onChange={(e) => setForm((p) => ({ ...p, content: e.target.value }))}
             placeholder="Students can click 'Read Notes' to expand this text."
+            className="mt-1 w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm text-slate-900 outline-none focus:border-indigo-600"
+          />
+        </div>
+
+        <div>
+          <label htmlFor="mat-refs" className="block text-sm font-medium text-slate-700">
+            Trustworthy External References (optional, one per line)
+          </label>
+          <textarea
+            id="mat-refs"
+            rows={2}
+            value={form.referencesText}
+            onChange={(e) => setForm((p) => ({ ...p, referencesText: e.target.value }))}
+            placeholder={"Khan Academy — Quadratics | https://www.khanacademy.org/..."}
             className="mt-1 w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm text-slate-900 outline-none focus:border-indigo-600"
           />
         </div>

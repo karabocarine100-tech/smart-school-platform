@@ -1,5 +1,5 @@
 // data/pastPapers.js
-// Past Examination Papers (Section B).
+// Past Examination Papers (placeholder templates).
 // HONESTY RULE: We NEVER claim generated sample files are official NESA past papers.
 // Entries below use sample placeholder PDFs so students and admins can test viewing,
 // filtering, and downloading. Administrators can replace them with authentic PDFs.

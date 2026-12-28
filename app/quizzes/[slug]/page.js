@@ -5,9 +5,14 @@
 // Saves completed attempts into localStorage so Dashboard reflects real history.
 
 import Link from "next/link";
-import { Suspense, use, useState } from "react";
-import { quizzes } from "@/data/quizzes";
-import { STORAGE_KEYS, createId, getQuizAttempts, writeStorage } from "@/lib/storage";
+import { Suspense, use, useEffect, useState } from "react";
+import {
+  STORAGE_KEYS,
+  createId,
+  getQuizAttempts,
+  getQuizzes,
+  writeStorage,
+} from "@/lib/storage";
 import { calculateQuizResult } from "@/lib/quizUtils";
 import { useAuth } from "@/components/AuthProvider";
 import QuizQuestion from "@/components/QuizQuestion";
@@ -255,6 +260,25 @@ export default function QuizRunnerPage({ params }) {
 
 function QuizRunnerLoader({ paramsPromise }) {
   const { slug } = use(paramsPromise);
+  const [quizzes, setQuizzes] = useState([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const frame = window.requestAnimationFrame(() => {
+      setQuizzes(getQuizzes());
+      setLoading(false);
+    });
+    return () => window.cancelAnimationFrame(frame);
+  }, [slug]);
+
+  if (loading) {
+    return (
+      <div className="mx-auto max-w-4xl px-4 py-12 sm:px-6 lg:px-8">
+        <div className="h-48 animate-pulse rounded-2xl border border-slate-200 bg-white" />
+      </div>
+    );
+  }
+
   const quiz = quizzes.find((q) => q.slug === slug) || null;
 
   if (!quiz) {

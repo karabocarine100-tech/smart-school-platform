@@ -1,5 +1,5 @@
 // app/page.js
-// Homepage (Server Component with featured subject cards and 4 clear learning sections).
+// Homepage (Server Component with featured subject cards and clear study tools).
 
 import Link from "next/link";
 import { seedSubjects } from "@/data/subjects";
@@ -7,9 +7,8 @@ import { practiceQuestions } from "@/data/practiceQuestions";
 import { quizzes } from "@/data/quizzes";
 import SubjectCard from "@/components/SubjectCard";
 
-const LEARNING_SECTIONS = [
+const LEARNING_TOOLS = [
   {
-    number: "A",
     title: "Learning Materials",
     href: "/materials",
     description:
@@ -18,7 +17,6 @@ const LEARNING_SECTIONS = [
     accent: "bg-indigo-50 text-indigo-800 border-indigo-200",
   },
   {
-    number: "B",
     title: "Past Papers",
     href: "/past-papers",
     description:
@@ -27,16 +25,14 @@ const LEARNING_SECTIONS = [
     accent: "bg-sky-50 text-sky-800 border-sky-200",
   },
   {
-    number: "C",
     title: "Practice Questions",
     href: "/practice",
     description:
-      "Multiple-choice questions with instant feedback, correct answer highlights, and clear step-by-step explanations.",
+      "Easy, Medium, and Hard multiple-choice questions with instant feedback, correct answer highlights, and step-by-step explanations.",
     cta: "Start Practising",
     accent: "bg-amber-50 text-amber-800 border-amber-200",
   },
   {
-    number: "D",
     title: "Interactive Quizzes",
     href: "/quizzes",
     description:
@@ -45,6 +41,11 @@ const LEARNING_SECTIONS = [
     accent: "bg-emerald-50 text-emerald-800 border-emerald-200",
   },
 ];
+
+const TOTAL_TOPICS = seedSubjects.reduce(
+  (sum, subject) => sum + (subject.topics?.length || 0),
+  0
+);
 
 export default function HomePage() {
   const featuredSubjects = seedSubjects.slice(0, 6);
@@ -97,37 +98,36 @@ export default function HomePage() {
               <p className="mt-1 text-xs font-medium text-indigo-100">Ready-Made Quizzes</p>
             </div>
             <div className="rounded-2xl border border-white/15 bg-white/10 p-4 backdrop-blur-xs">
-              <p className="text-2xl font-extrabold sm:text-3xl">4</p>
-              <p className="mt-1 text-xs font-medium text-indigo-100">Separate Study Sections</p>
+              <p className="text-2xl font-extrabold sm:text-3xl">{TOTAL_TOPICS}</p>
+              <p className="mt-1 text-xs font-medium text-indigo-100">Structured Topics</p>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Four Independent Learning Sections */}
+      {/* Study Tools */}
       <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
         <div className="max-w-2xl">
           <h2 className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
-            Four Focused Learning Sections
+            Everything You Need to Revise
           </h2>
           <p className="mt-2 text-sm text-slate-600 sm:text-base">
-            Every study tool has its own clean page so you can learn step-by-step without
-            overcrowded screens.
+            Learn topic by topic, practise exam-style questions, and check your understanding
+            with automatically marked quizzes.
           </p>
         </div>
 
         <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {LEARNING_SECTIONS.map((sec) => (
+          {LEARNING_TOOLS.map((sec) => (
             <Link
               key={sec.href}
               href={sec.href}
               className="group flex flex-col rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition-all hover:-translate-y-0.5 hover:border-indigo-300 hover:shadow-md"
             >
               <span
-                className={`inline-flex h-9 w-9 items-center justify-center rounded-xl border text-sm font-extrabold ${sec.accent}`}
-              >
-                {sec.number}
-              </span>
+                className={`inline-block h-1.5 w-10 rounded-full ${sec.accent}`}
+                aria-hidden="true"
+              />
               <h3 className="mt-4 text-lg font-bold text-slate-900 group-hover:text-indigo-800">
                 {sec.title}
               </h3>

@@ -7,14 +7,65 @@
 import { useState } from "react";
 import StatusBadge from "@/components/StatusBadge";
 
+const NOTE_HEADINGS = new Set([
+  "DEFINITION",
+  "EXPLANATION",
+  "WORKED EXAMPLE",
+  "EXAMPLE",
+  "KEY POINTS TO REMEMBER",
+  "KEY POINTS",
+  "IMPORTANT POINTS",
+  "SUMMARY",
+  "EXAM TIP",
+  "COMMON MISTAKE",
+]);
+
+function renderNotes(content) {
+  const blocks = [];
+  let current = { heading: null, lines: [] };
+
+  for (const line of content.split("\n")) {
+    const label = line.trim().toUpperCase().replace(/:$/, "");
+    if (NOTE_HEADINGS.has(label)) {
+      if (current.heading || current.lines.length) blocks.push(current);
+      current = { heading: line.trim().replace(/:$/, ""), lines: [] };
+    } else {
+      current.lines.push(line);
+    }
+  }
+  if (current.heading || current.lines.length) blocks.push(current);
+
+  return blocks.map((block, index) => (
+    <div key={index} className={index > 0 ? "mt-4" : ""}>
+      {block.heading && (
+        <h4 className="text-xs font-bold uppercase tracking-wide text-indigo-800">
+          {block.heading}
+        </h4>
+      )}
+      {block.lines.length > 0 && (
+        <p className={`${block.heading ? "mt-1.5 " : ""}whitespace-pre-line`}>
+          {block.lines.join("\n").trim()}
+        </p>
+      )}
+    </div>
+  ));
+}
+
 export default function MaterialCard({
   material,
   subjectName,
   isCompleted = false,
   onToggleComplete,
+  onOpen,
 }) {
   const [expanded, setExpanded] = useState(false);
   const isVerified = material.status === "Admin verified";
+
+  const handleToggleNotes = () => {
+    const next = !expanded;
+    setExpanded(next);
+    if (next && onOpen) onOpen(material);
+  };
 
   return (
     <article className="flex flex-col rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition-shadow hover:shadow-md">
@@ -38,9 +89,29 @@ export default function MaterialCard({
         </p>
       )}
 
+      {Array.isArray(material.references) && material.references.length > 0 && (
+        <div className="mt-3">
+          <p className="text-xs font-semibold text-slate-700">External references:</p>
+          <ul className="mt-1 flex flex-wrap gap-x-3 gap-y-1">
+            {material.references.map((ref) => (
+              <li key={ref.url}>
+                <a
+                  href={ref.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-xs font-medium text-indigo-700 underline hover:text-indigo-900"
+                >
+                  {ref.title}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+
       {expanded && material.content && (
         <div className="mt-3 rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm leading-relaxed text-slate-700">
-          {material.content}
+          {renderNotes(material.content)}
         </div>
       )}
 
@@ -48,7 +119,7 @@ export default function MaterialCard({
         {material.content && (
           <button
             type="button"
-            onClick={() => setExpanded((prev) => !prev)}
+            onClick={handleToggleNotes}
             className="rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-100"
           >
             {expanded ? "Hide Notes" : "Read Notes"}

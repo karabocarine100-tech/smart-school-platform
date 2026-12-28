@@ -1,5 +1,5 @@
 // data/quizzes.js
-// Separate Interactive Quiz Bank (Section D).
+// Separate Interactive Quiz Bank with Easy / Medium / Hard difficulty labels.
 // Kept intentionally separate from Practice Questions so students can practise first
 // and then evaluate their understanding with fresh exam-style quizzes.
 // All quiz items are labeled "AI-generated" (not official NESA examination papers).
@@ -16,6 +16,7 @@ export const quizzes = [
     questions: [
       {
         id: "qz-math-1",
+        difficulty: "Easy",
         question: "Solve for x: 5x + 3 = 28",
         options: ["x = 4", "x = 5", "x = 6", "x = 7"],
         correctAnswer: 1,
@@ -23,6 +24,7 @@ export const quizzes = [
       },
       {
         id: "qz-math-2",
+        difficulty: "Medium",
         question: "Expand: (x + 4)(x - 2)",
         options: ["x² + 2x - 8", "x² - 2x - 8", "x² + 6x - 8", "x² + 2x + 8"],
         correctAnswer: 0,
@@ -30,6 +32,7 @@ export const quizzes = [
       },
       {
         id: "qz-math-3",
+        difficulty: "Hard",
         question: "What is the gradient of a line perpendicular to y = 2x + 1?",
         options: ["2", "-2", "1/2", "-1/2"],
         correctAnswer: 3,
@@ -37,6 +40,7 @@ export const quizzes = [
       },
       {
         id: "qz-math-4",
+        difficulty: "Easy",
         question: "If g(x) = 3x - 5, find g(6).",
         options: ["11", "13", "18", "23"],
         correctAnswer: 1,
@@ -44,6 +48,7 @@ export const quizzes = [
       },
       {
         id: "qz-math-5",
+        difficulty: "Medium",
         question: "Simplify: (3²)³",
         options: ["3⁵", "3⁶", "9⁵", "6³"],
         correctAnswer: 1,
@@ -51,6 +56,7 @@ export const quizzes = [
       },
       {
         id: "qz-math-6",
+        difficulty: "Medium",
         question: "Find x if 2ˣ = 32.",
         options: ["4", "5", "6", "16"],
         correctAnswer: 1,
@@ -58,6 +64,7 @@ export const quizzes = [
       },
       {
         id: "qz-math-7",
+        difficulty: "Easy",
         question: "What is cos(60°)?",
         options: ["0", "0.5", "√3 / 2", "1"],
         correctAnswer: 1,
@@ -65,6 +72,7 @@ export const quizzes = [
       },
       {
         id: "qz-math-8",
+        difficulty: "Medium",
         question: "In a bag of 4 red balls and 6 blue balls, what is the probability of picking a red ball?",
         options: ["2/5", "3/5", "1/4", "4/6"],
         correctAnswer: 0,
@@ -72,6 +80,7 @@ export const quizzes = [
       },
       {
         id: "qz-math-9",
+        difficulty: "Medium",
         question: "Solve the inequality: 2x - 1 > 7",
         options: ["x > 3", "x > 4", "x < 4", "x > 8"],
         correctAnswer: 1,
@@ -79,10 +88,27 @@ export const quizzes = [
       },
       {
         id: "qz-math-10",
+        difficulty: "Medium",
         question: "What is the midpoint of (2, 4) and (8, 10)?",
         options: ["(5, 7)", "(6, 6)", "(4, 6)", "(10, 14)"],
         correctAnswer: 0,
         explanation: "Midpoint = ((2+8)/2, (4+10)/2) = (5, 7).",
+      },
+      {
+        id: "qz-math-11",
+        difficulty: "Hard",
+        question: "A line is perpendicular to y = 3x - 2 and passes through (3, 1). What is its equation?",
+        options: ["y = -3x + 10", "y = -⅓x + 2", "y = ⅓x + 2", "y = -⅓x - 2"],
+        correctAnswer: 1,
+        explanation: "Perpendicular gradient is -1/3. Using y = -⅓x + c with (3, 1): 1 = -1 + c, so c = 2.",
+      },
+      {
+        id: "qz-math-12",
+        difficulty: "Hard",
+        question: "Solve x² - 4x - 5 = 0 and select the pair of roots.",
+        options: ["x = 1 or x = 5", "x = -1 or x = 5", "x = 1 or x = -5", "x = -1 or x = -5"],
+        correctAnswer: 1,
+        explanation: "Factor as (x - 5)(x + 1) = 0, giving x = 5 or x = -1.",
       },
     ],
   },
@@ -97,6 +123,7 @@ export const quizzes = [
     questions: [
       {
         id: "qz-js-1",
+        difficulty: "Easy",
         question: "Which array method adds a new item to the end of an array?",
         options: ["shift()", "pop()", "push()", "unshift()"],
         correctAnswer: 2,
@@ -104,6 +131,7 @@ export const quizzes = [
       },
       {
         id: "qz-js-2",
+        difficulty: "Medium",
         question: "What does `Boolean('')` return in JavaScript?",
         options: ["true", "false", "null", "undefined"],
         correctAnswer: 1,
@@ -111,6 +139,7 @@ export const quizzes = [
       },
       {
         id: "qz-js-3",
+        difficulty: "Medium",
         question: "Which operator provides a default value when the left side is null or undefined?",
         options: ["&&", "??", "==", "!="],
         correctAnswer: 1,
@@ -118,6 +147,7 @@ export const quizzes = [
       },
       {
         id: "qz-js-4",
+        difficulty: "Easy",
         question: "What is the output of `[10, 20, 30].length`?",
         options: ["2", "3", "4", "30"],
         correctAnswer: 1,
@@ -125,6 +155,7 @@ export const quizzes = [
       },
       {
         id: "qz-js-5",
+        difficulty: "Easy",
         question: "Which syntax uses template literals properly?",
         options: [
           "'Hello ${name}'",
@@ -137,6 +168,7 @@ export const quizzes = [
       },
       {
         id: "qz-js-6",
+        difficulty: "Medium",
         question: "Which method combines all elements of an array into one single value (e.g. a sum)?",
         options: ["map()", "filter()", "reduce()", "slice()"],
         correctAnswer: 2,
@@ -144,6 +176,7 @@ export const quizzes = [
       },
       {
         id: "qz-js-7",
+        difficulty: "Easy",
         question: "What does `localStorage.removeItem('ss_session')` do?",
         options: [
           "Clears every key in localStorage",
@@ -156,6 +189,7 @@ export const quizzes = [
       },
       {
         id: "qz-js-8",
+        difficulty: "Medium",
         question: "How do you safely make a shallow copy of an array `scores`?",
         options: ["const copy = [...scores]", "const copy = scores", "const copy = copy(scores)", "const copy = *scores"],
         correctAnswer: 0,
@@ -163,6 +197,7 @@ export const quizzes = [
       },
       {
         id: "qz-js-9",
+        difficulty: "Easy",
         question: "Which event fires when a user clicks a button?",
         options: ["change", "click", "submit", "hover"],
         correctAnswer: 1,
@@ -170,6 +205,7 @@ export const quizzes = [
       },
       {
         id: "qz-js-10",
+        difficulty: "Medium",
         question: "What is the purpose of a `try { ... } catch (err) { ... }` block?",
         options: [
           "To repeat code 10 times",
@@ -192,6 +228,7 @@ export const quizzes = [
     questions: [
       {
         id: "qz-py-1",
+        difficulty: "Medium",
         question: "What is the output of `print(7 // 2)` in Python 3?",
         options: ["3.5", "3", "4", "1"],
         correctAnswer: 1,
@@ -199,6 +236,7 @@ export const quizzes = [
       },
       {
         id: "qz-py-2",
+        difficulty: "Easy",
         question: "Which operator checks remainder after division?",
         options: ["/", "//", "%", "**"],
         correctAnswer: 2,
@@ -206,6 +244,7 @@ export const quizzes = [
       },
       {
         id: "qz-py-3",
+        difficulty: "Medium",
         question: "Which collection in Python is immutable (cannot be modified after creation)?",
         options: ["list", "dict", "set", "tuple"],
         correctAnswer: 3,
@@ -213,6 +252,7 @@ export const quizzes = [
       },
       {
         id: "qz-py-4",
+        difficulty: "Easy",
         question: "What method adds an element to the end of a Python list?",
         options: ["push()", "add()", "append()", "insertEnd()"],
         correctAnswer: 2,
@@ -220,6 +260,7 @@ export const quizzes = [
       },
       {
         id: "qz-py-5",
+        difficulty: "Easy",
         question: "Which keyword exits a loop early?",
         options: ["stop", "break", "exit", "end"],
         correctAnswer: 1,
@@ -227,6 +268,7 @@ export const quizzes = [
       },
       {
         id: "qz-py-6",
+        difficulty: "Medium",
         question: "What does `student.get('age', 0)` do if 'age' is missing from dict `student`?",
         options: ["Crashes with KeyError", "Returns 0", "Deletes the dictionary", "Returns 'age'"],
         correctAnswer: 1,
@@ -244,6 +286,7 @@ export const quizzes = [
     questions: [
       {
         id: "qz-eng-1",
+        difficulty: "Medium",
         question: "Choose the correct sentence:",
         options: [
           "The team are winning its match.",
@@ -256,6 +299,7 @@ export const quizzes = [
       },
       {
         id: "qz-eng-2",
+        difficulty: "Easy",
         question: "Select the synonym of 'concise':",
         options: ["Lengthy", "Brief and clear", "Confusing", "Repeated"],
         correctAnswer: 1,
@@ -263,6 +307,7 @@ export const quizzes = [
       },
       {
         id: "qz-eng-3",
+        difficulty: "Easy",
         question: "Which linking word shows contrast?",
         options: ["Therefore", "Furthermore", "However", "Similarly"],
         correctAnswer: 2,
@@ -270,6 +315,7 @@ export const quizzes = [
       },
       {
         id: "qz-eng-4",
+        difficulty: "Easy",
         question: "What belongs in the introduction of an academic essay?",
         options: [
           "Only the bibliography",
@@ -282,6 +328,7 @@ export const quizzes = [
       },
       {
         id: "qz-eng-5",
+        difficulty: "Easy",
         question: "Identify the correct spelling:",
         options: ["Accomodation", "Accommodation", "Acommodation", "Accommodasion"],
         correctAnswer: 1,
@@ -299,6 +346,7 @@ export const quizzes = [
     questions: [
       {
         id: "qz-phy-1",
+        difficulty: "Easy",
         question: "A car travels 120 m in 6 s at constant speed. What is its speed?",
         options: ["15 m/s", "20 m/s", "24 m/s", "720 m/s"],
         correctAnswer: 1,
@@ -306,6 +354,7 @@ export const quizzes = [
       },
       {
         id: "qz-phy-2",
+        difficulty: "Medium",
         question: "Two 6 Ω resistors are connected in series. What is the total resistance?",
         options: ["3 Ω", "6 Ω", "12 Ω", "36 Ω"],
         correctAnswer: 2,
@@ -313,6 +362,7 @@ export const quizzes = [
       },
       {
         id: "qz-phy-3",
+        difficulty: "Easy",
         question: "What is the unit of electrical resistance?",
         options: ["Volt (V)", "Ampere (A)", "Ohm (Ω)", "Watt (W)"],
         correctAnswer: 2,
@@ -320,6 +370,7 @@ export const quizzes = [
       },
       {
         id: "qz-phy-4",
+        difficulty: "Easy",
         question: "Newton's First Law is also called the law of:",
         options: ["Gravitation", "Inertia", "Power", "Refraction"],
         correctAnswer: 1,
@@ -327,6 +378,7 @@ export const quizzes = [
       },
       {
         id: "qz-phy-5",
+        difficulty: "Easy",
         question: "If voltage is 10 V and current is 2 A, what is the electrical power P = V × I?",
         options: ["5 W", "8 W", "12 W", "20 W"],
         correctAnswer: 3,
@@ -344,6 +396,7 @@ export const quizzes = [
     questions: [
       {
         id: "qz-web-1",
+        difficulty: "Easy",
         question: "Which HTML attribute provides alternative text for an image?",
         options: ["title", "alt", "caption", "label"],
         correctAnswer: 1,
@@ -351,6 +404,7 @@ export const quizzes = [
       },
       {
         id: "qz-web-2",
+        difficulty: "Medium",
         question: "Which CSS rule turns a container into a Grid layout?",
         options: ["display: flex;", "display: grid;", "layout: grid;", "grid: true;"],
         correctAnswer: 1,
@@ -358,6 +412,7 @@ export const quizzes = [
       },
       {
         id: "qz-web-3",
+        difficulty: "Medium",
         question: "In Tailwind CSS, which prefix applies styles on medium screens and larger (≥768px)?",
         options: ["sm:", "md:", "lg:", "tab:"],
         correctAnswer: 1,
@@ -365,6 +420,7 @@ export const quizzes = [
       },
       {
         id: "qz-web-4",
+        difficulty: "Easy",
         question: "Which tag creates a hyperlink?",
         options: ["<link>", "<a>", "<href>", "<url>"],
         correctAnswer: 1,
@@ -372,6 +428,7 @@ export const quizzes = [
       },
       {
         id: "qz-web-5",
+        difficulty: "Easy",
         question: "Why should every form input have a matching <label>?",
         options: [
           "To make text bold",
@@ -394,6 +451,7 @@ export const quizzes = [
     questions: [
       {
         id: "qz-react-1",
+        difficulty: "Easy",
         question: "Which directive marks a file as a Client Component in the Next.js App Router?",
         options: ["'use browser';", "'use client';", "'use state';", "'client only';"],
         correctAnswer: 1,
@@ -401,6 +459,7 @@ export const quizzes = [
       },
       {
         id: "qz-react-2",
+        difficulty: "Easy",
         question: "What file name creates a route inside an App Router folder?",
         options: ["index.html", "route.jsx", "page.js", "view.js"],
         correctAnswer: 2,
@@ -408,6 +467,7 @@ export const quizzes = [
       },
       {
         id: "qz-react-3",
+        difficulty: "Medium",
         question: "How do you create a dynamic route segment for subjects like /subjects/python?",
         options: ["app/subjects/:slug/page.js", "app/subjects/[slug]/page.js", "app/subjects/{slug}/page.js", "app/subjects/slug/page.js"],
         correctAnswer: 1,
@@ -415,6 +475,7 @@ export const quizzes = [
       },
       {
         id: "qz-react-4",
+        difficulty: "Medium",
         question: "What happens if you mutate a React state variable directly instead of calling its setter?",
         options: [
           "React immediately re-renders faster",
@@ -427,10 +488,336 @@ export const quizzes = [
       },
       {
         id: "qz-react-5",
+        difficulty: "Easy",
         question: "Which prop is required when rendering a list of elements with `.map()` in React?",
         options: ["id", "key", "index", "name"],
         correctAnswer: 1,
         explanation: "A unique key prop helps React efficiently track which list items changed, were added, or removed.",
+      },
+    ],
+  },
+  {
+    slug: "graphic-design-quiz",
+    title: "Basic Graphic Design Quiz",
+    subjectSlug: "graphic-design",
+    description: "Check your grasp of visual hierarchy, contrast, color schemes, typography, and white space.",
+    durationMinutes: 8,
+    sourceLabel: "AI-generated",
+    questions: [
+      {
+        id: "qz-gd-1",
+        difficulty: "Easy",
+        question: "Which design principle means reusing the same colors, fonts, and button styles across pages?",
+        options: ["Contrast", "Repetition", "Alignment", "Proximity"],
+        correctAnswer: 1,
+        explanation: "Repetition creates consistency and makes a design feel unified and professional.",
+      },
+      {
+        id: "qz-gd-2",
+        difficulty: "Easy",
+        question: "What is the main purpose of strong text/background contrast?",
+        options: [
+          "To make text readable, including for users with low vision",
+          "To increase the PDF file size",
+          "To hide the headings",
+          "To force horizontal scrolling",
+        ],
+        correctAnswer: 0,
+        explanation: "Accessible contrast ensures everyone can read the content comfortably.",
+      },
+      {
+        id: "qz-gd-3",
+        difficulty: "Easy",
+        question: "Which pair is an example of complementary colors?",
+        options: ["Light blue and dark blue", "Blue and orange", "Red and dark red", "Black and dark grey"],
+        correctAnswer: 1,
+        explanation: "Complementary colors sit opposite each other on the color wheel, such as blue and orange.",
+      },
+      {
+        id: "qz-gd-4",
+        difficulty: "Easy",
+        question: "What is the role of generous white space in a layout?",
+        options: [
+          "To reduce readability",
+          "To separate sections and give content room to breathe",
+          "To hide images",
+          "To remove all headings",
+        ],
+        correctAnswer: 1,
+        explanation: "White space groups related items and prevents screens and posters from feeling crowded.",
+      },
+      {
+        id: "qz-gd-5",
+        difficulty: "Easy",
+        question: "Which typography choice is usually safest for a school poster?",
+        options: [
+          "Two decorative script fonts",
+          "One clear sans-serif heading font paired with one readable body font",
+          "Ten different fonts for variety",
+          "All text in uppercase italics",
+        ],
+        correctAnswer: 1,
+        explanation: "A simple two-font pairing keeps hierarchy clear and body text legible from a distance.",
+      },
+    ],
+  },
+  {
+    slug: "ui-ux-design-quiz",
+    title: "UI/UX Design Quiz",
+    subjectSlug: "ui-ux-design",
+    description: "Assess user research, wireframing, prototyping, usability, and accessibility basics.",
+    durationMinutes: 8,
+    sourceLabel: "AI-generated",
+    questions: [
+      {
+        id: "qz-ux-1",
+        difficulty: "Easy",
+        question: "What does UX stand for?",
+        options: ["User Experience", "Universal XML", "UI Extension", "Uploaded Export"],
+        correctAnswer: 0,
+        explanation: "UX (User Experience) focuses on how easy, clear, and enjoyable a product feels to use.",
+      },
+      {
+        id: "qz-ux-2",
+        difficulty: "Medium",
+        question: "Which question best fits the 'define the user goal' step of a user journey?",
+        options: [
+          "What color should the button be?",
+          "What is the user trying to accomplish, and what blocks them?",
+          "Which database engine is used?",
+          "How many pixels wide is the logo?",
+        ],
+        correctAnswer: 1,
+        explanation: "User journeys start with the user's objective and the obstacles they face along the way.",
+      },
+      {
+        id: "qz-ux-3",
+        difficulty: "Medium",
+        question: "Why test a prototype with classmates before coding the final UI?",
+        options: [
+          "To find confusing navigation early while changes are still cheap",
+          "To skip requirements completely",
+          "To replace the teacher's review",
+          "To generate official NESA papers",
+        ],
+        correctAnswer: 0,
+        explanation: "Early usability testing reveals misunderstandings before developers invest time in final code.",
+      },
+      {
+        id: "qz-ux-4",
+        difficulty: "Medium",
+        question: "Which set of states should a well-designed form include?",
+        options: [
+          "Only a success state",
+          "Empty, loading, validation-error, and success states",
+          "Only a dark mode",
+          "No feedback at all",
+        ],
+        correctAnswer: 1,
+        explanation: "Clear feedback for every state helps users understand what happened and what to do next.",
+      },
+      {
+        id: "qz-ux-5",
+        difficulty: "Easy",
+        question: "What is the main role of a low-fidelity wireframe?",
+        options: [
+          "Final visual polish",
+          "Rapid exploration of layout and navigation flow",
+          "Server-side validation",
+          "Password hashing",
+        ],
+        correctAnswer: 1,
+        explanation: "Boxes and labels let the team agree on structure quickly before styling begins.",
+      },
+    ],
+  },
+  {
+    slug: "nodejs-quiz",
+    title: "Node.js Development Quiz",
+    subjectSlug: "nodejs",
+    description: "Test the Node.js runtime, npm scripts, REST verbs, status codes, and server-side secrets.",
+    durationMinutes: 8,
+    sourceLabel: "AI-generated",
+    questions: [
+      {
+        id: "qz-node-1",
+        difficulty: "Easy",
+        question: "What does npm stand for in the Node.js ecosystem?",
+        options: ["Node Package Manager", "Network Page Module", "New Programming Method", "Native Process Monitor"],
+        correctAnswer: 0,
+        explanation: "npm installs, manages, and runs scripts for Node.js packages.",
+      },
+      {
+        id: "qz-node-2",
+        difficulty: "Easy",
+        question: "In package.json, what does the 'scripts' section do?",
+        options: [
+          "Stores CSS rules",
+          "Defines reusable commands such as npm run dev and npm run build",
+          "Lists database passwords",
+          "Creates HTML templates",
+        ],
+        correctAnswer: 1,
+        explanation: "Scripts map short command names to the CLI tools used to develop and build the project.",
+      },
+      {
+        id: "qz-node-3",
+        difficulty: "Medium",
+        question: "Which HTTP status code means a request succeeded and created a new resource?",
+        options: ["200", "201", "400", "404"],
+        correctAnswer: 1,
+        explanation: "201 Created indicates a successful POST that produced a new resource; 200 means generic success.",
+      },
+      {
+        id: "qz-node-4",
+        difficulty: "Hard",
+        question: "How do CommonJS and ES modules differ in Node.js?",
+        options: [
+          "CommonJS uses require/module.exports while ES modules use import/export",
+          "CommonJS only works in browsers",
+          "ES modules cannot share code",
+          "They are identical in every way",
+        ],
+        correctAnswer: 0,
+        explanation: "Both are module systems, but they use different syntax for importing and exporting code.",
+      },
+      {
+        id: "qz-node-5",
+        difficulty: "Medium",
+        question: "Why must incoming user data be validated on the server?",
+        options: [
+          "To increase browser speed",
+          "To reject malformed or malicious input before processing it",
+          "To change the HTTP method",
+          "To avoid writing a README",
+        ],
+        correctAnswer: 1,
+        explanation: "Client-side checks can be bypassed, so the server must never trust incoming data blindly.",
+      },
+    ],
+  },
+  {
+    slug: "data-structures-quiz",
+    title: "Data Structures & Algorithms Quiz",
+    subjectSlug: "data-structures",
+    description: "Review stacks, queues, binary search, sorting ideas, and Big O complexity.",
+    durationMinutes: 8,
+    sourceLabel: "AI-generated",
+    questions: [
+      {
+        id: "qz-dsa-1",
+        difficulty: "Easy",
+        question: "Which structure powers an Undo feature that reverses the most recent action first?",
+        options: ["Queue", "Stack", "Sorted array", "Hash table"],
+        correctAnswer: 1,
+        explanation: "Undo needs LIFO order, which is exactly how a stack works.",
+      },
+      {
+        id: "qz-dsa-2",
+        difficulty: "Easy",
+        question: "A print system handles the oldest waiting job first. Which structure does this model?",
+        options: ["Stack (LIFO)", "Queue (FIFO)", "Binary tree", "Graph"],
+        correctAnswer: 1,
+        explanation: "First In, First Out (FIFO) matches a waiting line of print jobs.",
+      },
+      {
+        id: "qz-dsa-3",
+        difficulty: "Medium",
+        question: "On 1,000 sorted items, roughly how many comparisons does binary search need at most?",
+        options: ["About 10", "About 100", "About 500", "About 1,000"],
+        correctAnswer: 0,
+        explanation: "Each step halves the search space: log₂(1000) is about 10 comparisons.",
+      },
+      {
+        id: "qz-dsa-4",
+        difficulty: "Medium",
+        question: "Which sorting algorithm repeatedly swaps adjacent items that are out of order?",
+        options: ["Merge sort", "Bubble sort", "Quick sort", "Binary search"],
+        correctAnswer: 1,
+        explanation: "Bubble sort walks through the list swapping adjacent pairs until no swaps remain.",
+      },
+      {
+        id: "qz-dsa-5",
+        difficulty: "Easy",
+        question: "What does O(1) time complexity mean?",
+        options: [
+          "Constant time independent of input size",
+          "The operation always takes exactly one second",
+          "The time grows linearly with input size",
+          "The operation never finishes",
+        ],
+        correctAnswer: 0,
+        explanation: "O(1) means the number of steps stays the same whether the input has 10 or 10,000 items.",
+      },
+    ],
+  },
+  {
+    slug: "mobile-development-quiz",
+    title: "Mobile Application Development Quiz",
+    subjectSlug: "mobile-development",
+    description: "Check cross-platform concepts, touch-friendly UI, safe areas, and offline awareness.",
+    durationMinutes: 8,
+    sourceLabel: "AI-generated",
+    questions: [
+      {
+        id: "qz-mob-1",
+        difficulty: "Easy",
+        question: "Which framework is commonly used to build cross-platform apps with React and JavaScript?",
+        options: ["React Native", "Tailwind CSS", "Next.js static export", "Purdue OWL"],
+        correctAnswer: 0,
+        explanation: "React Native lets developers build Android and iOS apps using React components.",
+      },
+      {
+        id: "qz-mob-2",
+        difficulty: "Medium",
+        question: "What is a safe area on a modern phone screen?",
+        options: [
+          "The region that avoids notches, camera cutouts, and home indicators",
+          "An area where all buttons are hidden",
+          "A folder inside localStorage",
+          "A type of mobile database",
+        ],
+        correctAnswer: 0,
+        explanation: "Safe-area insets keep content clear of hardware cutouts and system gesture bars.",
+      },
+      {
+        id: "qz-mob-3",
+        difficulty: "Easy",
+        question: "Why are bottom tab bars popular on phones?",
+        options: [
+          "They keep primary navigation within easy thumb reach",
+          "They remove the need for labels",
+          "They work only on tablets",
+          "They double battery consumption",
+        ],
+        correctAnswer: 0,
+        explanation: "Bottom placement matches one-handed thumb use on larger phones.",
+      },
+      {
+        id: "qz-mob-4",
+        difficulty: "Easy",
+        question: "What should an app display while loading data on a slow connection?",
+        options: [
+          "A blank white screen",
+          "A clear loading indicator",
+          "A message that says 'Done'",
+          "A forced page reload loop",
+        ],
+        correctAnswer: 1,
+        explanation: "A loading indicator reassures users that the app is working rather than frozen.",
+      },
+      {
+        id: "qz-mob-5",
+        difficulty: "Medium",
+        question: "What typically happens when a mobile app moves to the background?",
+        options: [
+          "The operating system may pause or limit its activity to save battery",
+          "All localStorage is immediately deleted",
+          "The screen resolution doubles",
+          "Every button becomes permanently disabled",
+        ],
+        correctAnswer: 0,
+        explanation: "Mobile OSes suspend or restrict background work, so apps should save state before pausing.",
       },
     ],
   },

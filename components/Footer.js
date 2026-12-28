@@ -2,18 +2,17 @@
 // Clean educational footer with quick links and transparent demonstration notice.
 
 import Link from "next/link";
+import AcademicLogo from "@/components/AcademicLogo";
 
 export default function Footer() {
   return (
-    <footer className="mt-auto border-t border-slate-200 bg-white">
+    <footer className="mt-auto border-t border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900">
       <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
         <div className="grid gap-8 md:grid-cols-3">
           <div>
             <div className="flex items-center gap-2.5">
-              <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-indigo-900 text-xs font-bold text-white">
-                SS
-              </span>
-              <span className="text-sm font-bold text-slate-900">
+              <AcademicLogo size={32} className="shrink-0 rounded-lg" />
+              <span className="text-sm font-bold text-slate-900 dark:text-white">
                 Smart School Revision Platform
               </span>
             </div>
@@ -25,7 +24,7 @@ export default function Footer() {
 
           <div>
             <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-900">
-              Learning Sections
+              Study Tools
             </h3>
             <ul className="mt-3 space-y-2 text-sm text-slate-600">
               <li>

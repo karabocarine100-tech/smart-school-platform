@@ -5,7 +5,17 @@
 // Changes persist immediately in localStorage without modifying source code.
 
 import { useEffect, useState } from "react";
-import { STORAGE_KEYS, getSubjects, writeStorage, toSlug, createId } from "@/lib/storage";
+import {
+  STORAGE_KEYS,
+  getSubjects,
+  getMaterials,
+  getPastPapers,
+  getCompletedTopicsMap,
+  getLastPositionMap,
+  writeStorage,
+  toSlug,
+  createId,
+} from "@/lib/storage";
 import { SUBJECT_CATEGORIES } from "@/data/subjects";
 import { validateSubjectForm } from "@/lib/validation";
 import StatusBadge from "@/components/StatusBadge";
@@ -46,15 +56,32 @@ export default function AdminSubjectsPage() {
     setErrors(validationErrors);
     if (Object.keys(validationErrors).length > 0) return;
 
+    const existingTopics = editingSlug
+      ? subjects.find((s) => s.slug === editingSlug)?.topics || []
+      : [];
+
+    // Keep stable topic IDs so student progress is not lost when a subject is edited.
+    // Lines may optionally use "Topic Title | Short summary".
     const topics = form.topicsText
       .split("\n")
       .map((line) => line.trim())
       .filter(Boolean)
-      .map((title, idx) => ({
-        id: `${createId("topic")}-${idx}`,
-        title,
-        summary: "Added by administrator — open Learning Materials for study notes.",
-      }));
+      .map((line, idx) => {
+        const [titlePart, ...summaryParts] = line.split("|");
+        const title = titlePart.trim();
+        const customSummary = summaryParts.join("|").trim();
+        const previous =
+          existingTopics.find((t) => t.title.toLowerCase() === title.toLowerCase()) ||
+          existingTopics[idx];
+        return {
+          id: previous?.id || `${createId("topic")}-${idx}`,
+          title,
+          summary:
+            customSummary ||
+            previous?.summary ||
+            "Added by administrator — open Learning Materials for study notes.",
+        };
+      });
 
     if (editingSlug) {
       const updated = subjects.map((subj) =>
@@ -102,7 +129,13 @@ export default function AdminSubjectsPage() {
       category: subject.category,
       description: subject.description,
       accent: subject.accent || "indigo",
-      topicsText: (subject.topics || []).map((t) => t.title).join("\n"),
+      topicsText: (subject.topics || [])
+        .map((t) =>
+          t.summary && !t.summary.startsWith("Added by administrator")
+            ? `${t.title} | ${t.summary}`
+            : t.title
+        )
+        .join("\n"),
     });
     setErrors({});
     setFeedback("");
@@ -111,9 +144,35 @@ export default function AdminSubjectsPage() {
 
   const handleConfirmDelete = () => {
     if (!deleteTarget) return;
-    const updated = subjects.filter((s) => s.slug !== deleteTarget.slug);
-    writeStorage(STORAGE_KEYS.SUBJECTS, updated);
-    setFeedback(`Deleted subject "${deleteTarget.name}".`);
+    const slug = deleteTarget.slug;
+    writeStorage(STORAGE_KEYS.SUBJECTS, subjects.filter((s) => s.slug !== slug));
+
+    // Remove dependent records so no orphaned content or progress remains.
+    writeStorage(
+      STORAGE_KEYS.MATERIALS,
+      getMaterials().filter((m) => m.subjectSlug !== slug)
+    );
+    writeStorage(
+      STORAGE_KEYS.PAST_PAPERS,
+      getPastPapers().filter((p) => p.subjectSlug !== slug)
+    );
+    const completedMap = getCompletedTopicsMap();
+    const cleanedCompleted = {};
+    for (const [userId, keys] of Object.entries(completedMap)) {
+      cleanedCompleted[userId] = (Array.isArray(keys) ? keys : []).filter(
+        (key) => !key.startsWith(`${slug}::`)
+      );
+    }
+    writeStorage(STORAGE_KEYS.COMPLETED_TOPICS, cleanedCompleted);
+
+    const positionMap = getLastPositionMap();
+    const cleanedPositions = {};
+    for (const [userId, position] of Object.entries(positionMap)) {
+      if (position?.subjectSlug !== slug) cleanedPositions[userId] = position;
+    }
+    writeStorage(STORAGE_KEYS.LAST_POSITION, cleanedPositions);
+
+    setFeedback(`Deleted subject "${deleteTarget.name}" and its related records.`);
     setDeleteTarget(null);
   };
 
@@ -212,14 +271,14 @@ export default function AdminSubjectsPage() {
 
         <div>
           <label htmlFor="subj-topics" className="block text-sm font-medium text-slate-700">
-            Topics (one per line, at least 3)
+            Topics &amp; Lesson Summaries (one per line, at least 3)
           </label>
           <textarea
             id="subj-topics"
             rows={4}
             value={form.topicsText}
             onChange={(e) => setForm((p) => ({ ...p, topicsText: e.target.value }))}
-            placeholder={"Introduction and Setup\nComponents and Directives\nState Management Basics"}
+            placeholder={"Introduction and Setup | Install tools and configure the project\nComponents and Directives | Build reusable interface blocks\nState Management Basics | Store and update data safely"}
             className="mt-1 w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm text-slate-900 outline-none focus:border-indigo-600"
           />
           {errors.topicsText && (

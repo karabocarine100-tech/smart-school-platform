@@ -1,5 +1,8 @@
 @import "tailwindcss";
 
+/* Class-based Light / Dark Mode (toggled by components/ThemeProvider.js) */
+@custom-variant dark (&:where(.dark, .dark *));
+
 :root {
   --background: #f8fafc;
   --foreground: #0f172a;
@@ -7,6 +10,16 @@
   --border: #e2e8f0;
   --primary: #1e3a8a;
   --primary-hover: #1e40af;
+}
+
+.dark {
+  color-scheme: dark;
+  --background: #0b1220;
+  --foreground: #e6edf7;
+  --surface: #121d31;
+  --border: #283851;
+  --primary: #93c5fd;
+  --primary-hover: #bfdbfe;
 }
 
 @theme inline {
@@ -30,4 +43,71 @@ body {
 :focus-visible {
   outline: 2px solid #2563eb;
   outline-offset: 2px;
+}
+
+/* Dark Mode surface, text, border, and badge tokens shared across all pages */
+.dark .bg-white { background-color: #121d31; }
+.dark .bg-white\/95 { background-color: rgb(18 29 49 / 0.96); }
+.dark .bg-slate-50 { background-color: #0e1829; }
+.dark .bg-slate-50\/60 { background-color: rgb(14 24 41 / 0.6); }
+.dark .bg-slate-100 { background-color: #1c2a42; }
+.dark .bg-slate-200 { background-color: #263751; }
+
+.dark .text-slate-900 { color: #f1f5f9; }
+.dark .text-slate-800 { color: #e2e8f0; }
+.dark .text-slate-700 { color: #cbd5e1; }
+.dark .text-slate-600 { color: #a8b7cc; }
+.dark .text-slate-500 { color: #8fa3bd; }
+
+.dark .border-slate-100,
+.dark .border-slate-200,
+.dark .border-slate-300 { border-color: #283851; }
+.dark .divide-slate-200 > :not(:last-child) { border-color: #283851; }
+
+.dark .bg-indigo-900 { background-color: #1d4ed8; }
+.dark .hover\:bg-indigo-800:hover { background-color: #2563eb; }
+.dark .bg-indigo-50 { background-color: #1e2b4a; }
+.dark .hover\:bg-indigo-100:hover { background-color: #283962; }
+.dark .text-indigo-900,
+.dark .text-indigo-800 { color: #c7d2fe; }
+.dark .text-indigo-700 { color: #a5b4fc; }
+.dark .border-indigo-200,
+.dark .border-indigo-300 { border-color: #3b4f7a; }
+
+.dark .bg-emerald-50 { background-color: #0e2f26; }
+.dark .text-emerald-800,
+.dark .text-emerald-700 { color: #86efac; }
+.dark .border-emerald-200,
+.dark .border-emerald-300 { border-color: #1c5543; }
+.dark .bg-emerald-600 { background-color: #059669; }
+
+.dark .bg-amber-50 { background-color: #37280f; }
+.dark .text-amber-800,
+.dark .text-amber-700 { color: #fcd34d; }
+.dark .border-amber-200,
+.dark .border-amber-300 { border-color: #6b4f1d; }
+
+.dark .bg-sky-50 { background-color: #102b3d; }
+.dark .text-sky-800,
+.dark .text-sky-700 { color: #7dd3fc; }
+.dark .border-sky-200,
+.dark .border-sky-300 { border-color: #1e4e6b; }
+
+.dark .bg-rose-50 { background-color: #3b1720; }
+.dark .text-rose-800,
+.dark .text-rose-700,
+.dark .text-rose-600 { color: #fda4af; }
+.dark .border-rose-200,
+.dark .border-rose-300 { border-color: #6b2638; }
+
+/* Form controls and code snippets in dark mode */
+.dark input,
+.dark select,
+.dark textarea {
+  color-scheme: dark;
+}
+.dark .bg-slate-100.text-slate-900,
+.dark code.rounded.bg-slate-100 {
+  background-color: #1c2a42;
+  color: #e2e8f0;
 }

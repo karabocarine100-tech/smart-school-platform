@@ -2,18 +2,27 @@
 
 // app/dashboard/page.js
 // Personal Student Dashboard.
-// Reads REAL saved quiz results, completed lessons, and subjects from localStorage
-// instead of displaying hardcoded placeholder numbers.
+// Reads REAL saved quiz results, topic/lesson completion, and subjects from localStorage.
 
 import Link from "next/link";
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import {
   getSubjects,
   getMaterials,
   getQuizAttempts,
   getCompletedMaterialsMap,
+  getCompletedTopics,
+  getLastPosition,
 } from "@/lib/storage";
-import { summarizeStudentPerformance, formatDate } from "@/lib/quizUtils";
+import {
+  summarizeStudentPerformance,
+  formatDate,
+} from "@/lib/quizUtils";
+import {
+  computeSubjectProgress,
+  findContinueTarget,
+  lessonHref,
+} from "@/lib/progressUtils";
 import { useAuth } from "@/components/AuthProvider";
 import DashboardStats from "@/components/DashboardStats";
 import ProgressBar from "@/components/ProgressBar";
@@ -22,35 +31,59 @@ import StatusBadge from "@/components/StatusBadge";
 export default function StudentDashboardPage() {
   const { user, isReady } = useAuth();
   const [subjects, setSubjects] = useState([]);
-  const [materialsCount, setMaterialsCount] = useState(0);
+  const [materials, setMaterials] = useState([]);
   const [completedCount, setCompletedCount] = useState(0);
   const [myAttempts, setMyAttempts] = useState([]);
+  const [completedTopics, setCompletedTopics] = useState([]);
+  const [lastPosition, setLastPosition] = useState(null);
+
+  const load = useCallback(() => {
+    setSubjects(getSubjects());
+    setMaterials(getMaterials());
+
+    if (user) {
+      setMyAttempts(getQuizAttempts().filter((a) => a.userId === user.id));
+      setCompletedCount((getCompletedMaterialsMap()[user.id] || []).length);
+      setCompletedTopics(getCompletedTopics(user.id));
+      setLastPosition(getLastPosition(user.id));
+    } else {
+      setMyAttempts([]);
+      setCompletedCount(0);
+      setCompletedTopics([]);
+      setLastPosition(null);
+    }
+  }, [user]);
 
   useEffect(() => {
-    const load = () => {
-      const allSubjects = getSubjects();
-      const allMaterials = getMaterials();
-      setSubjects(allSubjects);
-      setMaterialsCount(allMaterials.length);
-
-      if (user) {
-        setMyAttempts(getQuizAttempts().filter((a) => a.userId === user.id));
-        const map = getCompletedMaterialsMap();
-        setCompletedCount((map[user.id] || []).length);
-      } else {
-        setMyAttempts([]);
-        setCompletedCount(0);
-      }
-    };
-    load();
+    const frame = window.requestAnimationFrame(load);
     window.addEventListener("ss-storage-updated", load);
-    return () => window.removeEventListener("ss-storage-updated", load);
-  }, [user]);
+    return () => {
+      window.cancelAnimationFrame(frame);
+      window.removeEventListener("ss-storage-updated", load);
+    };
+  }, [load]);
 
   const summary = useMemo(
     () => summarizeStudentPerformance(myAttempts, subjects),
     [myAttempts, subjects]
   );
+
+  const subjectProgress = useMemo(
+    () => computeSubjectProgress(subjects, completedTopics),
+    [subjects, completedTopics]
+  );
+
+  const continueTarget = useMemo(
+    () => findContinueTarget(subjectProgress, lastPosition),
+    [subjectProgress, lastPosition]
+  );
+
+  const totalTopics = subjectProgress.reduce((sum, s) => sum + s.totalTopics, 0);
+  const completedTopicsTotal = subjectProgress.reduce((sum, s) => sum + s.completedTopics, 0);
+  const overallTopicPercent =
+    totalTopics === 0 ? 0 : Math.round((completedTopicsTotal / totalTopics) * 100);
+  const materialsProgressPct =
+    materials.length === 0 ? 0 : Math.round((completedCount / materials.length) * 100);
 
   if (!isReady) {
     return (
@@ -66,8 +99,8 @@ export default function StudentDashboardPage() {
         <div className="rounded-3xl border border-slate-200 bg-white p-8 shadow-sm sm:p-10">
           <h1 className="text-2xl font-bold text-slate-900">Sign In to View Your Dashboard</h1>
           <p className="mt-2 text-sm leading-relaxed text-slate-600">
-            Your personal dashboard displays completed quizzes, average scores, strong
-            and weak subjects, and lesson completion progress saved in your browser.
+            Your personal dashboard displays completed topics, lesson progress, saved quiz
+            results, and a Continue Learning shortcut saved in your browser.
           </p>
           <div className="mt-6 flex flex-wrap justify-center gap-3">
             <Link
@@ -108,9 +141,6 @@ export default function StudentDashboardPage() {
     );
   }
 
-  const materialProgressPct =
-    materialsCount === 0 ? 0 : Math.round((completedCount / materialsCount) * 100);
-
   return (
     <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
       {/* Header */}
@@ -138,6 +168,52 @@ export default function StudentDashboardPage() {
         </div>
       </div>
 
+      {/* Continue Learning */}
+      <section className="mt-6 rounded-2xl border border-indigo-200 bg-gradient-to-r from-indigo-950 to-indigo-800 p-6 text-white shadow-sm sm:p-7">
+        <p className="text-xs font-bold uppercase tracking-wider text-indigo-200">
+          Continue Learning
+        </p>
+        {continueTarget ? (
+          <div className="mt-2 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <h2 className="text-xl font-bold sm:text-2xl">
+                {continueTarget.topic.title}
+              </h2>
+              <p className="mt-1 text-sm text-indigo-100">
+                {continueTarget.subject.name} ·{" "}
+                {continueTarget.subject.completedTopics} of {continueTarget.subject.totalTopics} topics done
+                {lastPosition?.subjectSlug === continueTarget.subject.slug &&
+                  " · Resuming your last topic"}
+              </p>
+              <p className="mt-2 max-w-2xl text-xs leading-relaxed text-indigo-200">
+                {continueTarget.topic.summary || "Core topic notes and revision exercises."}
+              </p>
+            </div>
+            <Link
+              href={lessonHref(continueTarget.subject.slug, continueTarget.topic.title)}
+              className="inline-flex shrink-0 items-center justify-center rounded-xl bg-white px-5 py-2.5 text-sm font-bold text-indigo-950 hover:bg-indigo-100"
+            >
+              Resume Topic →
+            </Link>
+          </div>
+        ) : (
+          <div className="mt-2 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <h2 className="text-xl font-bold">All topics completed</h2>
+              <p className="mt-1 text-sm text-indigo-100">
+                You have finished every topic available. Revise with practice questions or quizzes.
+              </p>
+            </div>
+            <Link
+              href="/quizzes"
+              className="inline-flex shrink-0 items-center justify-center rounded-xl bg-white px-5 py-2.5 text-sm font-bold text-indigo-950 hover:bg-indigo-100"
+            >
+              Take a Quiz →
+            </Link>
+          </div>
+        )}
+      </section>
+
       {/* KPI Metrics */}
       <div className="mt-6">
         <DashboardStats
@@ -147,6 +223,12 @@ export default function StudentDashboardPage() {
               value: subjects.length,
               hint: "General + Tech / IT",
               tone: "indigo",
+            },
+            {
+              label: "Topics Completed",
+              value: `${completedTopicsTotal}/${totalTopics}`,
+              hint: `${overallTopicPercent}% of all topics`,
+              tone: "emerald",
             },
             {
               label: "Quizzes Completed",
@@ -160,15 +242,61 @@ export default function StudentDashboardPage() {
               hint: summary.totalAttempts > 0 ? "Across all attempts" : "Take your first quiz",
               tone: summary.averageScore >= 70 ? "emerald" : "amber",
             },
-            {
-              label: "Materials Done",
-              value: `${completedCount}/${materialsCount}`,
-              hint: `${materialProgressPct}% completed`,
-              tone: "emerald",
-            },
           ]}
         />
       </div>
+
+      {/* Subject Progress Overview */}
+      <section className="mt-8 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 className="text-lg font-bold text-slate-900">Your Subjects &amp; Topic Progress</h2>
+            <p className="mt-1 text-xs text-slate-500">
+              Completed and remaining topics for every available subject.
+            </p>
+          </div>
+          <StatusBadge label={`${overallTopicPercent}% overall`} tone="indigo" />
+        </div>
+
+        <div className="mt-5 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+          {subjectProgress.map((subject) => (
+            <article
+              key={subject.slug}
+              className="flex flex-col rounded-xl border border-slate-200 bg-slate-50/60 p-4"
+            >
+              <div className="flex items-start justify-between gap-2">
+                <Link
+                  href={`/subjects/${subject.slug}`}
+                  className="text-base font-bold text-slate-900 hover:text-indigo-800 hover:underline"
+                >
+                  {subject.name}
+                </Link>
+                <span className="text-sm font-bold text-indigo-900">
+                  {subject.progressPercent}%
+                </span>
+              </div>
+              <p className="mt-1.5 flex-1 text-xs leading-relaxed text-slate-600">
+                {subject.description}
+              </p>
+              <div className="mt-3">
+                <ProgressBar
+                  value={subject.progressPercent}
+                  label={`${subject.completedTopics} done · ${subject.remainingTopics} remaining of ${subject.totalTopics} topics`}
+                  tone={subject.progressPercent >= 70 ? "emerald" : "blue"}
+                />
+              </div>
+              {subject.nextTopic && (
+                <Link
+                  href={lessonHref(subject.slug, subject.nextTopic.title)}
+                  className="mt-3 text-xs font-semibold text-indigo-800 hover:underline"
+                >
+                  Next: {subject.nextTopic.title} →
+                </Link>
+              )}
+            </article>
+          ))}
+        </div>
+      </section>
 
       {/* Overall Study Progress & Performance Panels */}
       <div className="mt-8 grid gap-6 lg:grid-cols-3">
@@ -176,13 +304,13 @@ export default function StudentDashboardPage() {
         <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm lg:col-span-2">
           <h2 className="text-lg font-bold text-slate-900">Academic Progress by Subject</h2>
           <p className="mt-1 text-xs text-slate-500">
-            Calculated live from your saved quiz attempts.
+            Materials read and quiz averages calculated live from localStorage.
           </p>
 
           <div className="mt-5 space-y-4">
             <ProgressBar
-              value={materialProgressPct}
-              label={`Learning Materials Read (${completedCount}/${materialsCount})`}
+              value={materialsProgressPct}
+              label={`Learning Materials Read (${completedCount}/${materials.length})`}
               tone="blue"
             />
             {summary.subjectStats.length === 0 ? (
@@ -206,7 +334,7 @@ export default function StudentDashboardPage() {
           </div>
         </section>
 
-        {/* Best & Weak Subjects */}
+        {/* Best & Weak Subjects + Recent Activity */}
         <section className="space-y-4">
           <div className="rounded-2xl border border-emerald-200 bg-emerald-50/60 p-5">
             <h2 className="text-sm font-bold text-emerald-900">Best-Performing Subjects</h2>
@@ -245,12 +373,40 @@ export default function StudentDashboardPage() {
               </ul>
             )}
           </div>
+
+          <div className="rounded-2xl border border-slate-200 bg-white p-5">
+            <h2 className="text-sm font-bold text-slate-900">Recent Learning Activity</h2>
+            <ul className="mt-3 space-y-2 text-xs text-slate-600">
+              {summary.recentAttempts.slice(0, 3).map((attempt) => (
+                <li key={attempt.id}>
+                  Quiz: <strong className="text-slate-900">{attempt.quizTitle}</strong> — {attempt.percentage}%
+                  <span className="text-slate-400"> · {formatDate(attempt.submittedAt)}</span>
+                </li>
+              ))}
+              {completedTopics.slice(-3).reverse().map((key) => {
+                const [subjectSlug, topicRef] = key.split("::");
+                const subject = subjects.find((s) => s.slug === subjectSlug);
+                const topic = subject?.topics?.find(
+                  (t) => t.id === topicRef || t.title === topicRef
+                );
+                return (
+                  <li key={key}>
+                    Topic: <strong className="text-slate-900">{topic?.title || topicRef}</strong>{" "}
+                    ({subject?.name || subjectSlug})
+                  </li>
+                );
+              })}
+              {summary.recentAttempts.length === 0 && completedTopics.length === 0 && (
+                <li>Complete a lesson or quiz to see your recent activity here.</li>
+              )}
+            </ul>
+          </div>
         </section>
       </div>
 
       {/* Recent Quiz Attempts Table */}
       <section className="mt-8 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-        <h2 className="text-lg font-bold text-slate-900">Recent Quiz Attempts</h2>
+        <h2 className="text-lg font-bold text-slate-900">Previous Quiz Results</h2>
         {summary.recentAttempts.length === 0 ? (
           <p className="mt-3 text-sm text-slate-600">
             No saved quiz attempts yet. Your scores will appear here automatically after you submit a quiz.

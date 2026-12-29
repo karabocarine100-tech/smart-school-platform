@@ -12,7 +12,7 @@ const LEARNING_TOOLS = [
     title: "Learning Materials",
     href: "/materials",
     description:
-      "Topic notes, study guides, and downloadable PDFs organized by subject. Clearly labeled AI-generated or Admin verified.",
+      "Topic notes, study guides, and downloadable PDFs organized by subject and topic.",
     cta: "Open Materials",
     accent: "bg-indigo-50 text-indigo-800 border-indigo-200",
   },
@@ -20,7 +20,7 @@ const LEARNING_TOOLS = [
     title: "Past Papers",
     href: "/past-papers",
     description:
-      "Dedicated repository organized by subject and examination year. Ready for official PDFs without mixing in generated questions.",
+      "Dedicated repository organized by subject and examination year. Ready for official PDFs, kept separate from practice questions.",
     cta: "Browse Past Papers",
     accent: "bg-sky-50 text-sky-800 border-sky-200",
   },

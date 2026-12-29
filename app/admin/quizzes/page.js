@@ -132,7 +132,7 @@ export default function AdminQuizzesPage() {
       subjectSlug: form.subjectSlug,
       description: form.description.trim(),
       durationMinutes: Math.max(1, Number(form.durationMinutes) || 10),
-      sourceLabel: "AI-generated",
+      sourceLabel: "School Quiz",
       questions: form.questions.map((q) => ({
         id: q.id || createId("qzq"),
         difficulty: q.difficulty,
@@ -193,8 +193,7 @@ export default function AdminQuizzesPage() {
         <p className="mt-1 text-sm text-slate-600">
           Create custom auto-marked quizzes saved in{" "}
           <code className="rounded bg-slate-100 px-1 py-0.5 text-xs">localStorage</code>.
-          Every quiz is labeled <strong className="text-amber-700">AI-generated</strong>{" "}
-          until reviewed by an administrator.
+          Added quizzes are auto-marked and saved immediately for students.
         </p>
         <p className="mt-2 text-xs font-medium text-indigo-800">
           {totalQuizzes} total quizzes available ({customQuizzes.length} admin-added ·{" "}
@@ -426,7 +425,6 @@ export default function AdminQuizzesPage() {
                       label={subjectNameMap.get(quiz.subjectSlug) || quiz.subjectSlug}
                       tone="indigo"
                     />
-                    <StatusBadge label="AI-generated" tone="amber" />
                   </div>
                   <p className="mt-2 text-sm font-semibold text-slate-900">{quiz.title}</p>
                   <p className="text-xs text-slate-500">

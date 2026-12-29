@@ -1,8 +1,8 @@
 // data/topicMaterials.js
-// Additional AI-generated topic notes covering the remaining topics in data/subjects.js.
+// Additional topic notes covering the remaining topics in data/subjects.js.
 // Every note uses the same structure: Definition, Explanation, Worked Example,
 // Key Points to Remember, and Summary, plus trustworthy external references.
-// All items are explicitly labeled "AI-generated" until reviewed by an administrator.
+// Items marked "Admin verified" have been reviewed by an administrator.
 
 export const topicMaterials = [
   {
@@ -48,8 +48,8 @@ Indices are shorthand for repeated multiplication, and logarithms are the invers
       { title: "Khan Academy — Exponent Properties", url: "https://www.khanacademy.org/math/algebra/x2f8bb11595b61c86:exponent-properties" },
       { title: "Math is Fun — Logarithms", url: "https://www.mathsisfun.com/algebra/logarithms.html" },
     ],
-    status: "AI-generated",
-    curriculumFlag: "AI-generated revision summary — confirm exact national exam syllabus weighting with your teacher.",
+    status: "School Notes",
+    curriculumFlag: "confirm exact national exam syllabus weighting with your teacher.",
   },
   {
     id: "mat-16",
@@ -81,8 +81,8 @@ Trigonometry links angles to side ratios in right-angled triangles, while probab
       { title: "Khan Academy — Right Triangle Trigonometry", url: "https://www.khanacademy.org/math/geometry/hs-geo-trig" },
       { title: "Math is Fun — Probability", url: "https://www.mathsisfun.com/data/probability.html" },
     ],
-    status: "AI-generated",
-    curriculumFlag: "AI-generated revision summary — confirm exact national exam syllabus weighting with your teacher.",
+    status: "School Notes",
+    curriculumFlag: "confirm exact national exam syllabus weighting with your teacher.",
   },
   {
     id: "mat-17",
@@ -121,8 +121,8 @@ Read actively, locate the main idea and supporting evidence, and base every infe
       { title: "Purdue OWL — Reading Comprehension Strategies", url: "https://owl.purdue.edu/owl/general_writing/academic_writing/reading/index.html" },
       { title: "BBC Bitesize — Reading Comprehension", url: "https://www.bbc.co.uk/bitesize/topics/zsjxg2p" },
     ],
-    status: "AI-generated",
-    curriculumFlag: "AI-generated revision summary — confirm exact national exam syllabus weighting with your teacher.",
+    status: "School Notes",
+    curriculumFlag: "confirm exact national exam syllabus weighting with your teacher.",
   },
   {
     id: "mat-18",
@@ -162,8 +162,8 @@ Plan before writing, state your position clearly, develop each point with eviden
       { title: "Purdue OWL — Writing an Essay", url: "https://owl.purdue.edu/owl/general_writing/academic_writing/essay_writing/index.html" },
       { title: "BBC Bitesize — Formal Writing", url: "https://www.bbc.co.uk/bitesize/guides/ztjmbk7/revision/1" },
     ],
-    status: "AI-generated",
-    curriculumFlag: "AI-generated revision summary — confirm exact national exam syllabus weighting with your teacher.",
+    status: "School Notes",
+    curriculumFlag: "confirm exact national exam syllabus weighting with your teacher.",
   },
   {
     id: "mat-19",
@@ -200,8 +200,8 @@ Kinematics describes motion with speed, velocity, and acceleration. Read gradien
       { title: "Khan Academy — Motion in One Dimension", url: "https://www.khanacademy.org/science/physics/one-dimensional-motion" },
       { title: "BBC Bitesize — Motion and Forces", url: "https://www.bbc.co.uk/bitesize/topics/zq6t7ty" },
     ],
-    status: "AI-generated",
-    curriculumFlag: "AI-generated revision summary — confirm which kinematic equations are required for your national exam.",
+    status: "School Notes",
+    curriculumFlag: "confirm which kinematic equations are required for your national exam.",
   },
   {
     id: "mat-20",
@@ -237,8 +237,8 @@ Forces determine acceleration through F = ma. Draw a free-body diagram, sum forc
       { title: "Khan Academy — Newton's Laws of Motion", url: "https://www.khanacademy.org/science/physics/forces-newtons-laws" },
       { title: "OpenStax — Dynamics: Newton's Laws", url: "https://openstax.org/books/college-physics/pages/5-1-forces" },
     ],
-    status: "AI-generated",
-    curriculumFlag: "AI-generated revision summary — confirm exact national exam syllabus weighting with your teacher.",
+    status: "School Notes",
+    curriculumFlag: "confirm exact national exam syllabus weighting with your teacher.",
   },
   {
     id: "mat-21",
@@ -282,7 +282,7 @@ Flexbox handles one-dimensional alignment, while Grid handles rows and columns t
       { title: "MDN — CSS Flexbox", url: "https://developer.mozilla.org/en-US/docs/Learn/CSS/CSS_layout/Flexbox" },
       { title: "MDN — CSS Grid Layout", url: "https://developer.mozilla.org/en-US/docs/Learn/CSS/CSS_layout/Grids" },
     ],
-    status: "AI-generated",
+    status: "School Notes",
   },
   {
     id: "mat-22",
@@ -322,7 +322,7 @@ Responsive design combines fluid widths, flexible images, and well-chosen media 
       { title: "MDN — Responsive Design", url: "https://developer.mozilla.org/en-US/docs/Learn/CSS/CSS_layout/Responsive_Design" },
       { title: "web.dev — Responsive Web Design Basics", url: "https://web.dev/articles/responsive-web-design-basics" },
     ],
-    status: "AI-generated",
+    status: "School Notes",
   },
   {
     id: "mat-23",
@@ -367,7 +367,7 @@ Use const/let, strict comparisons, and clear types. Understanding coercion and f
       { title: "MDN — JavaScript Data Types", url: "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Data_structures" },
       { title: "javascript.info — Variables", url: "https://javascript.info/variables" },
     ],
-    status: "AI-generated",
+    status: "School Notes",
   },
   {
     id: "mat-24",
@@ -410,7 +410,7 @@ Functions organise logic into reusable units, while conditions and loops decide 
       { title: "MDN — Functions", url: "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Functions" },
       { title: "MDN — Control Flow", url: "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Control_flow_and_error_handling" },
     ],
-    status: "AI-generated",
+    status: "School Notes",
   },
   {
     id: "mat-25",
@@ -447,8 +447,8 @@ Choose a simple harmonious palette, reserve accents for emphasis, and verify tex
       { title: "W3C — Understanding Contrast (Minimum)", url: "https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html" },
       { title: "Interaction Design Foundation — Color Theory", url: "https://www.interaction-design.org/literature/topics/color-theory" },
     ],
-    status: "AI-generated",
-    curriculumFlag: "AI-generated revision summary — confirm exact national exam syllabus weighting with your teacher.",
+    status: "School Notes",
+    curriculumFlag: "confirm exact national exam syllabus weighting with your teacher.",
   },
   {
     id: "mat-26",
@@ -489,8 +489,8 @@ Good typography makes text effortless to read, and hierarchy tells the reader wh
       { title: "web.dev — Typography and Readability", url: "https://web.dev/articles/fonts" },
       { title: "Interaction Design Foundation — Visual Hierarchy", url: "https://www.interaction-design.org/literature/topics/visual-hierarchy" },
     ],
-    status: "AI-generated",
-    curriculumFlag: "AI-generated revision summary — confirm exact national exam syllabus weighting with your teacher.",
+    status: "School Notes",
+    curriculumFlag: "confirm exact national exam syllabus weighting with your teacher.",
   },
   {
     id: "mat-27",
@@ -531,8 +531,8 @@ User research replaces assumptions with evidence, and personas make those findin
       { title: "Nielsen Norman Group — Personas", url: "https://www.nngroup.com/articles/personas/" },
       { title: "Interaction Design Foundation — User Research", url: "https://www.interaction-design.org/literature/topics/user-research" },
     ],
-    status: "AI-generated",
-    curriculumFlag: "AI-generated revision summary — confirm exact national exam syllabus weighting with your teacher.",
+    status: "School Notes",
+    curriculumFlag: "confirm exact national exam syllabus weighting with your teacher.",
   },
   {
     id: "mat-28",
@@ -573,7 +573,7 @@ Build with semantic HTML, keyboard navigation, readable contrast, and clear labe
       { title: "W3C — WCAG 2.2 Quick Reference", url: "https://www.w3.org/WAI/WCAG22/quickref/" },
       { title: "MDN — Accessibility", url: "https://developer.mozilla.org/en-US/docs/Web/Accessibility" },
     ],
-    status: "AI-generated",
+    status: "School Notes",
   },
   {
     id: "mat-29",
@@ -621,7 +621,7 @@ Python readability relies on clean indentation and meaningful variable names. Kn
       { title: "Python Documentation — Tutorial", url: "https://docs.python.org/3/tutorial/introduction.html" },
       { title: "W3Schools — Python Data Types", url: "https://www.w3schools.com/python/python_datatypes.asp" },
     ],
-    status: "AI-generated",
+    status: "School Notes",
   },
   {
     id: "mat-30",
@@ -670,7 +670,7 @@ Conditionals make decisions and loops handle repetition. Use for loops when you 
       { title: "Python Documentation — Control Flow Tools", url: "https://docs.python.org/3/tutorial/controlflow.html" },
       { title: "W3Schools — Python Loops", url: "https://www.w3schools.com/python/python_loops.asp" },
     ],
-    status: "AI-generated",
+    status: "School Notes",
   },
   {
     id: "mat-31",
@@ -710,7 +710,7 @@ Components split a page into manageable pieces, JSX describes the markup, and pr
       { title: "React Docs — Your First Component", url: "https://react.dev/learn/your-first-component" },
       { title: "React Docs — Passing Props", url: "https://react.dev/learn/passing-props-to-a-component" },
     ],
-    status: "AI-generated",
+    status: "School Notes",
   },
   {
     id: "mat-32",
@@ -756,7 +756,7 @@ useEffect connects React to the outside world and must clean up after itself. Co
       { title: "React Docs — useEffect", url: "https://react.dev/reference/react/useEffect" },
       { title: "React Docs — Conditional Rendering", url: "https://react.dev/learn/conditional-rendering" },
     ],
-    status: "AI-generated",
+    status: "School Notes",
   },
   {
     id: "mat-33",
@@ -797,7 +797,7 @@ Node.js brings JavaScript to the server with an event-driven runtime, built-in m
       { title: "Node.js Docs — Getting Started", url: "https://nodejs.org/en/learn/getting-started/introduction-to-nodejs" },
       { title: "npm Docs — package.json", url: "https://docs.npmjs.com/cli/v10/configuring-npm/package-json" },
     ],
-    status: "AI-generated",
+    status: "School Notes",
   },
   {
     id: "mat-34",
@@ -837,8 +837,8 @@ Environment variables separate configuration from code. Combine .gitignore, .env
       { title: "Next.js Docs — Environment Variables", url: "https://nextjs.org/docs/app/guides/environment-variables" },
       { title: "OWASP — Secrets Management Cheat Sheet", url: "https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html" },
     ],
-    status: "AI-generated",
-    curriculumFlag: "AI-generated revision summary — confirm exact national exam syllabus weighting with your teacher.",
+    status: "School Notes",
+    curriculumFlag: "confirm exact national exam syllabus weighting with your teacher.",
   },
   {
     id: "mat-35",
@@ -878,8 +878,8 @@ Arrays give fast indexed access, stacks enforce LIFO order, and queues enforce F
       { title: "MDN — JavaScript Arrays", url: "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array" },
       { title: "freeCodeCamp — Data Structures Explained", url: "https://www.freecodecamp.org/news/data-structures-in-javascript/" },
     ],
-    status: "AI-generated",
-    curriculumFlag: "AI-generated revision summary — confirm exact national exam syllabus weighting with your teacher.",
+    status: "School Notes",
+    curriculumFlag: "confirm exact national exam syllabus weighting with your teacher.",
   },
   {
     id: "mat-36",
@@ -918,8 +918,8 @@ Sorting trades time for order; merge sort and quick sort scale to large data wit
       { title: "freeCodeCamp — Big O Notation", url: "https://www.freecodecamp.org/news/big-o-notation-2/" },
       { title: "Khan Academy — Algorithms", url: "https://www.khanacademy.org/computing/computer-science/algorithms" },
     ],
-    status: "AI-generated",
-    curriculumFlag: "AI-generated revision summary — confirm exact national exam syllabus weighting with your teacher.",
+    status: "School Notes",
+    curriculumFlag: "confirm exact national exam syllabus weighting with your teacher.",
   },
   {
     id: "mat-37",
@@ -962,8 +962,8 @@ Android (Kotlin) and iOS (Swift) offer the deepest native integration, while Rea
       { title: "Android Developers — Get Started", url: "https://developer.android.com/docs" },
       { title: "React Native Documentation", url: "https://reactnative.dev/docs/getting-started" },
     ],
-    status: "AI-generated",
-    curriculumFlag: "AI-generated revision summary — confirm exact national exam syllabus weighting with your teacher.",
+    status: "School Notes",
+    curriculumFlag: "confirm exact national exam syllabus weighting with your teacher.",
   },
   {
     id: "mat-38",
@@ -1002,7 +1002,7 @@ On-device storage keeps settings and progress available offline, while lifecycle
       { title: "Android Developers — Save UI State", url: "https://developer.android.com/guide/fragments/save-and-restore" },
       { title: "MDN — Window: localStorage", url: "https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage" },
     ],
-    status: "AI-generated",
-    curriculumFlag: "AI-generated revision summary — confirm exact national exam syllabus weighting with your teacher.",
+    status: "School Notes",
+    curriculumFlag: "confirm exact national exam syllabus weighting with your teacher.",
   },
 ];

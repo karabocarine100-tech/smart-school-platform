@@ -93,7 +93,6 @@ function QuizRunnerBody({ quiz }) {
       <div className="mt-4 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
         <div className="flex flex-wrap items-center gap-2">
           <StatusBadge label="Interactive Quiz" tone="emerald" />
-          <StatusBadge label={quiz.sourceLabel || "AI-generated"} tone="amber" />
         </div>
         <h1 className="mt-3 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
           {quiz.title}

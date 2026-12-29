@@ -45,7 +45,9 @@ body {
   outline-offset: 2px;
 }
 
-/* Dark Mode surface, text, border, and badge tokens shared across all pages */
+/* Dark Mode surface, text, border, and badge tokens shared across all pages.
+   Every light-mode tinted surface gets a dark counterpart AND every dark
+   light-mode text colour gets a readable light counterpart, so no words vanish. */
 .dark .bg-white { background-color: #121d31; }
 .dark .bg-white\/95 { background-color: rgb(18 29 49 / 0.96); }
 .dark .bg-slate-50 { background-color: #0e1829; }
@@ -64,41 +66,98 @@ body {
 .dark .border-slate-300 { border-color: #283851; }
 .dark .divide-slate-200 > :not(:last-child) { border-color: #283851; }
 
+/* Indigo */
 .dark .bg-indigo-900 { background-color: #1d4ed8; }
 .dark .hover\:bg-indigo-800:hover { background-color: #2563eb; }
 .dark .bg-indigo-50 { background-color: #1e2b4a; }
+.dark .bg-indigo-50\/40 { background-color: rgb(30 43 74 / 0.4); }
+.dark .bg-indigo-50\/50 { background-color: rgb(30 43 74 / 0.5); }
+.dark .bg-indigo-50\/70 { background-color: rgb(30 43 74 / 0.7); }
+.dark .bg-indigo-100,
 .dark .hover\:bg-indigo-100:hover { background-color: #283962; }
+.dark .text-indigo-950,
 .dark .text-indigo-900,
+.dark .text-indigo-900\/80,
 .dark .text-indigo-800 { color: #c7d2fe; }
 .dark .text-indigo-700 { color: #a5b4fc; }
+.dark .border-indigo-100,
 .dark .border-indigo-200,
 .dark .border-indigo-300 { border-color: #3b4f7a; }
 
+/* Emerald */
 .dark .bg-emerald-50 { background-color: #0e2f26; }
+.dark .bg-emerald-50\/60 { background-color: rgb(14 47 38 / 0.6); }
+.dark .bg-emerald-100,
+.dark .hover\:bg-emerald-100:hover { background-color: #144237; }
+.dark .bg-emerald-200 { background-color: #1c5543; }
+.dark .text-emerald-950,
+.dark .text-emerald-900,
 .dark .text-emerald-800,
 .dark .text-emerald-700 { color: #86efac; }
+.dark .border-emerald-50,
+.dark .border-emerald-100,
 .dark .border-emerald-200,
 .dark .border-emerald-300 { border-color: #1c5543; }
 .dark .bg-emerald-600 { background-color: #059669; }
 
+/* Amber */
 .dark .bg-amber-50 { background-color: #37280f; }
+.dark .bg-amber-50\/60 { background-color: rgb(55 40 15 / 0.6); }
+.dark .bg-amber-100 { background-color: #4a3513; }
+.dark .text-amber-950,
+.dark .text-amber-900,
 .dark .text-amber-800,
 .dark .text-amber-700 { color: #fcd34d; }
+.dark .border-amber-100,
 .dark .border-amber-200,
 .dark .border-amber-300 { border-color: #6b4f1d; }
 
+/* Sky */
 .dark .bg-sky-50 { background-color: #102b3d; }
+.dark .bg-sky-100 { background-color: #173c52; }
+.dark .text-sky-950,
+.dark .text-sky-900,
 .dark .text-sky-800,
 .dark .text-sky-700 { color: #7dd3fc; }
+.dark .border-sky-100,
 .dark .border-sky-200,
 .dark .border-sky-300 { border-color: #1e4e6b; }
 
+/* Rose */
 .dark .bg-rose-50 { background-color: #3b1720; }
+.dark .bg-rose-50\/40 { background-color: rgb(59 23 32 / 0.4); }
+.dark .bg-rose-100 { background-color: #4f1f2b; }
+.dark .text-rose-900,
 .dark .text-rose-800,
 .dark .text-rose-700,
 .dark .text-rose-600 { color: #fda4af; }
+.dark .border-rose-100,
 .dark .border-rose-200,
 .dark .border-rose-300 { border-color: #6b2638; }
+
+/* Blue, violet, and subject icon accents */
+.dark .bg-blue-50 { background-color: #142b4a; }
+.dark .bg-blue-100 { background-color: #1c3a61; }
+.dark .text-blue-800,
+.dark .text-blue-700 { color: #93c5fd; }
+.dark .border-blue-200 { border-color: #2d5180; }
+
+.dark .bg-violet-50 { background-color: #2a1f4a; }
+.dark .bg-violet-100 { background-color: #372a5e; }
+.dark .text-violet-800,
+.dark .text-violet-700 { color: #c4b5fd; }
+.dark .border-violet-200 { border-color: #4c3d7a; }
+
+.dark .bg-cyan-100 { background-color: #123c4c; }
+.dark .text-cyan-700 { color: #67e8f9; }
+.dark .bg-orange-100 { background-color: #4a2c13; }
+.dark .text-orange-700 { color: #fdba74; }
+.dark .bg-purple-100 { background-color: #36244f; }
+.dark .text-purple-700 { color: #d8b4fe; }
+.dark .bg-teal-100 { background-color: #133b3a; }
+.dark .text-teal-700 { color: #5eead4; }
+.dark .bg-lime-100 { background-color: #263d18; }
+.dark .text-lime-700 { color: #bef264; }
 
 /* Form controls and code snippets in dark mode */
 .dark input,

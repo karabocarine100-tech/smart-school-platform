@@ -151,7 +151,7 @@ function PracticeContent() {
       </div>
 
       <p className="mt-5 text-xs font-medium text-slate-500">
-        Showing {filteredQuestions.length} practice question(s) · AI-generated revision bank
+        Showing {filteredQuestions.length} practice question(s) · Exam-style revision bank
       </p>
 
       {filteredQuestions.length === 0 ? (

@@ -168,7 +168,6 @@ export default function QuizzesPage() {
                     label={subjectNameMap.get(quiz.subjectSlug) || quiz.subjectSlug}
                     tone="indigo"
                   />
-                  <StatusBadge label={quiz.sourceLabel || "AI-generated"} tone="amber" />
                 </div>
 
                 <h2 className="mt-3 text-xl font-bold text-slate-900">{quiz.title}</h2>

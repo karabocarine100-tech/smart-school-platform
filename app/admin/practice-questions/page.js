@@ -90,7 +90,7 @@ export default function AdminPracticeQuestionsPage() {
       options: [form.optionA.trim(), form.optionB.trim(), form.optionC.trim(), form.optionD.trim()],
       correctAnswer: Number(form.correctAnswer),
       explanation: form.explanation.trim(),
-      sourceLabel: "AI-generated",
+      sourceLabel: "Practice Bank",
     };
 
     const updated = editingId
@@ -141,8 +141,7 @@ export default function AdminPracticeQuestionsPage() {
         <p className="mt-1 text-sm text-slate-600">
           Add or edit exam-style multiple-choice questions saved in{" "}
           <code className="rounded bg-slate-100 px-1 py-0.5 text-xs">localStorage</code>.
-          New questions are labeled <strong className="text-amber-700">AI-generated</strong>{" "}
-          until reviewed by an administrator.
+          Added questions are saved immediately for students to practise.
         </p>
         <p className="mt-2 text-xs font-medium text-indigo-800">
           {totalQuestions} total practice questions available ({customQuestions.length} admin-added
@@ -339,7 +338,6 @@ export default function AdminPracticeQuestionsPage() {
                       tone="indigo"
                     />
                     <DifficultyBadge level={item.difficulty} />
-                    <StatusBadge label="AI-generated" tone="amber" />
                   </div>
                   <p className="mt-2 text-sm font-semibold text-slate-900">{item.question}</p>
                   <p className="mt-1 text-xs text-slate-500">Topic: {item.topic}</p>

@@ -26,7 +26,6 @@ export default function PracticeQuestion({ question, index, subjectName }) {
           <StatusBadge label={question.topic} tone="slate" />
           <DifficultyBadge level={question.difficulty} />
         </div>
-        <StatusBadge label={question.sourceLabel || "AI-generated"} tone="amber" />
       </div>
 
       <h3 className="mt-4 text-base font-semibold text-slate-900">{question.question}</h3>

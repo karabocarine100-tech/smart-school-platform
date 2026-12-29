@@ -23,7 +23,7 @@ const EMPTY_FORM = {
   type: "Study Notes",
   summary: "",
   content: "",
-  status: "AI-generated",
+  status: "School Notes",
   fileUrl: SAMPLE_FILES[0].url,
   fileName: SAMPLE_FILES[0].name,
   curriculumFlag: "",
@@ -127,7 +127,7 @@ export default function AdminMaterialsPage() {
   };
 
   const handleToggleVerify = (item) => {
-    const nextStatus = item.status === "Admin verified" ? "AI-generated" : "Admin verified";
+    const nextStatus = item.status === "Admin verified" ? "School Notes" : "Admin verified";
     const updated = materials.map((m) =>
       m.id === item.id ? { ...m, status: nextStatus } : m
     );
@@ -144,7 +144,7 @@ export default function AdminMaterialsPage() {
       type: item.type || "Study Notes",
       summary: item.summary,
       content: item.content || "",
-      status: item.status || "AI-generated",
+      status: item.status || "School Notes",
       fileUrl: item.fileUrl || "",
       fileName: item.fileName || "",
       curriculumFlag: item.curriculumFlag || "",
@@ -174,7 +174,7 @@ export default function AdminMaterialsPage() {
           Learning Materials Management
         </h1>
         <p className="mt-1 text-sm text-slate-600">
-          Add notes, edit descriptions, and approve AI-generated items as{" "}
+          Add notes, edit descriptions, and approve reviewed items as{" "}
           <strong className="text-emerald-700">Admin verified</strong>.
         </p>
       </div>
@@ -299,7 +299,7 @@ export default function AdminMaterialsPage() {
               onChange={(e) => setForm((p) => ({ ...p, status: e.target.value }))}
               className="mt-1 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm text-slate-900 outline-none focus:border-indigo-600"
             >
-              <option value="AI-generated">AI-generated</option>
+              <option value="School Notes">School Notes</option>
               <option value="Admin verified">Admin verified</option>
             </select>
           </div>

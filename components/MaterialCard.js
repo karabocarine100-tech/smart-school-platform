@@ -1,7 +1,7 @@
 "use client";
 
 // components/MaterialCard.js
-// Displays one learning material item with honest AI-generated / Admin verified badge,
+// Displays one learning material item with its review badge,
 // expandable notes preview, PDF download link, and optional "Mark complete" toggle.
 
 import { useState } from "react";
@@ -72,10 +72,7 @@ export default function MaterialCard({
       <div className="flex flex-wrap items-center gap-2">
         <StatusBadge label={subjectName || material.subjectSlug} tone="indigo" />
         <StatusBadge label={material.type || "Study Notes"} tone="slate" />
-        <StatusBadge
-          label={isVerified ? "Admin verified" : "AI-generated"}
-          tone={isVerified ? "emerald" : "amber"}
-        />
+        {isVerified && <StatusBadge label="Admin verified" tone="emerald" />}
         {isCompleted && <StatusBadge label="Completed" tone="blue" />}
       </div>
 

@@ -2,7 +2,7 @@
 // Predefined Practice Questions with Easy / Medium / Hard difficulty labels.
 // Meets the compulsory rule: at least TWO subjects with at least TEN questions each
 // (Mathematics: 12, JavaScript Fundamentals: 12, Python Programming: 10).
-// Every item is labeled "AI-generated" so it is never confused with official NESA exams.
+// These are original revision questions and are not official NESA examination papers.
 
 export const practiceQuestions = [
   // ===================== MATHEMATICS (12 QUESTIONS) =====================
@@ -15,7 +15,7 @@ export const practiceQuestions = [
     options: ["x = 5", "x = 7", "x = 21", "x = 3"],
     correctAnswer: 1,
     explanation: "Add 7 to both sides to get 3x = 21, then divide both sides by 3 to get x = 7.",
-    sourceLabel: "AI-generated",
+    sourceLabel: "Practice Bank",
   },
   {
     id: "prac-math-2",
@@ -26,7 +26,7 @@ export const practiceQuestions = [
     options: ["(x - 3)(x - 3)", "(x + 9)(x - 1)", "(x - 3)(x + 3)", "(x + 3)(x + 3)"],
     correctAnswer: 2,
     explanation: "x² - 9 is a difference of two squares: a² - b² = (a - b)(a + b), giving (x - 3)(x + 3).",
-    sourceLabel: "AI-generated",
+    sourceLabel: "Practice Bank",
   },
   {
     id: "prac-math-3",
@@ -37,7 +37,7 @@ export const practiceQuestions = [
     options: ["No real roots", "One repeated real root", "Two distinct real roots", "Three real roots"],
     correctAnswer: 1,
     explanation: "When b² - 4ac = 0, the square root term becomes 0, leaving one repeated real root: x = -b / (2a).",
-    sourceLabel: "AI-generated",
+    sourceLabel: "Practice Bank",
   },
   {
     id: "prac-math-4",
@@ -48,7 +48,7 @@ export const practiceQuestions = [
     options: ["x = 1 or x = 6", "x = -2 or x = -3", "x = 2 or x = 3", "x = 0 or x = 5"],
     correctAnswer: 2,
     explanation: "Factor as (x - 2)(x - 3) = 0. Setting each factor to zero gives x = 2 or x = 3.",
-    sourceLabel: "AI-generated",
+    sourceLabel: "Practice Bank",
   },
   {
     id: "prac-math-5",
@@ -59,7 +59,7 @@ export const practiceQuestions = [
     options: ["2", "3", "4", "6"],
     correctAnswer: 1,
     explanation: "Slope m = (y₂ - y₁) / (x₂ - x₁) = (8 - 2) / (3 - 1) = 6 / 2 = 3.",
-    sourceLabel: "AI-generated",
+    sourceLabel: "Practice Bank",
   },
   {
     id: "prac-math-6",
@@ -70,7 +70,7 @@ export const practiceQuestions = [
     options: ["-2", "2", "5", "-5"],
     correctAnswer: 2,
     explanation: "In y = mx + c, c is the y-intercept (where x = 0). Here c = 5.",
-    sourceLabel: "AI-generated",
+    sourceLabel: "Practice Bank",
   },
   {
     id: "prac-math-7",
@@ -81,7 +81,7 @@ export const practiceQuestions = [
     options: ["13", "29", "32", "61"],
     correctAnswer: 1,
     explanation: "Substitute x = 4: f(4) = 2(4²) - 3 = 2(16) - 3 = 32 - 3 = 29.",
-    sourceLabel: "AI-generated",
+    sourceLabel: "Practice Bank",
   },
   {
     id: "prac-math-8",
@@ -92,7 +92,7 @@ export const practiceQuestions = [
     options: ["2⁷", "2¹²", "4⁷", "4¹²"],
     correctAnswer: 0,
     explanation: "When multiplying powers with the same base, add the exponents: 2^(3+4) = 2⁷.",
-    sourceLabel: "AI-generated",
+    sourceLabel: "Practice Bank",
   },
   {
     id: "prac-math-9",
@@ -103,7 +103,7 @@ export const practiceQuestions = [
     options: ["2", "3", "10", "100"],
     correctAnswer: 1,
     explanation: "log₁₀(1000) asks: 10 raised to what power equals 1000? Since 10³ = 1000, the answer is 3.",
-    sourceLabel: "AI-generated",
+    sourceLabel: "Practice Bank",
   },
   {
     id: "prac-math-10",
@@ -114,7 +114,7 @@ export const practiceQuestions = [
     options: ["0", "1", "a", "Undefined"],
     correctAnswer: 1,
     explanation: "By the laws of exponents, a⁰ = 1 for any non-zero real number a.",
-    sourceLabel: "AI-generated",
+    sourceLabel: "Practice Bank",
   },
   {
     id: "prac-math-11",
@@ -130,7 +130,7 @@ export const practiceQuestions = [
     ],
     correctAnswer: 2,
     explanation: "Recall SOH-CAH-TOA: Sine = Opposite / Hypotenuse.",
-    sourceLabel: "AI-generated",
+    sourceLabel: "Practice Bank",
   },
   {
     id: "prac-math-12",
@@ -141,7 +141,7 @@ export const practiceQuestions = [
     options: ["1/6", "1/3", "1/2", "2/3"],
     correctAnswer: 2,
     explanation: "The even outcomes are {2, 4, 6} — that is 3 out of 6 equally likely outcomes: 3/6 = 1/2.",
-    sourceLabel: "AI-generated",
+    sourceLabel: "Practice Bank",
   },
 
   // ===================== JAVASCRIPT FUNDAMENTALS (12 QUESTIONS) =====================
@@ -154,7 +154,7 @@ export const practiceQuestions = [
     options: ["var", "let", "const", "static"],
     correctAnswer: 2,
     explanation: "const prevents reassigning the variable binding after initialization.",
-    sourceLabel: "AI-generated",
+    sourceLabel: "Practice Bank",
   },
   {
     id: "prac-js-2",
@@ -165,7 +165,7 @@ export const practiceQuestions = [
     options: ["true", "false", "undefined", "NaN"],
     correctAnswer: 1,
     explanation: "The strict equality operator (===) checks both value AND data type. Number 5 is not the same type as string '5'.",
-    sourceLabel: "AI-generated",
+    sourceLabel: "Practice Bank",
   },
   {
     id: "prac-js-3",
@@ -176,7 +176,7 @@ export const practiceQuestions = [
     options: ["'null'", "'undefined'", "'object'", "'boolean'"],
     correctAnswer: 2,
     explanation: "Due to a well-known historical bug in JavaScript, typeof null returns 'object'.",
-    sourceLabel: "AI-generated",
+    sourceLabel: "Practice Bank",
   },
   {
     id: "prac-js-4",
@@ -192,7 +192,7 @@ export const practiceQuestions = [
     ],
     correctAnswer: 0,
     explanation: "With one parameter and a single expression, x => x * 2 implicitly returns x * 2.",
-    sourceLabel: "AI-generated",
+    sourceLabel: "Practice Bank",
   },
   {
     id: "prac-js-5",
@@ -203,7 +203,7 @@ export const practiceQuestions = [
     options: ["Global scope", "Function scope only", "Block scope", "Module scope only"],
     correctAnswer: 2,
     explanation: "let and const are block-scoped, meaning they only exist inside the nearest { ... } block.",
-    sourceLabel: "AI-generated",
+    sourceLabel: "Practice Bank",
   },
   {
     id: "prac-js-6",
@@ -214,7 +214,7 @@ export const practiceQuestions = [
     options: ["null", "false", "0", "undefined"],
     correctAnswer: 3,
     explanation: "In JavaScript, a function that finishes without returning a value implicitly returns undefined.",
-    sourceLabel: "AI-generated",
+    sourceLabel: "Practice Bank",
   },
   {
     id: "prac-js-7",
@@ -225,7 +225,7 @@ export const practiceQuestions = [
     options: ["map()", "filter()", "push()", "forEach()"],
     correctAnswer: 1,
     explanation: "filter() keeps every element for which the callback function returns true.",
-    sourceLabel: "AI-generated",
+    sourceLabel: "Practice Bank",
   },
   {
     id: "prac-js-8",
@@ -236,7 +236,7 @@ export const practiceQuestions = [
     options: ["[1, 2, 3]", "[2, 3, 4]", "6", "undefined"],
     correctAnswer: 1,
     explanation: "map() transforms each item and returns a brand-new array of the same length: [2, 3, 4].",
-    sourceLabel: "AI-generated",
+    sourceLabel: "Practice Bank",
   },
   {
     id: "prac-js-9",
@@ -247,7 +247,7 @@ export const practiceQuestions = [
     options: ["student->name", "student.name", "student(name)", "get student.name"],
     correctAnswer: 1,
     explanation: "Dot notation (student.name) or bracket notation (student['name']) accesses object properties.",
-    sourceLabel: "AI-generated",
+    sourceLabel: "Practice Bank",
   },
   {
     id: "prac-js-10",
@@ -263,7 +263,7 @@ export const practiceQuestions = [
     ],
     correctAnswer: 1,
     explanation: "event.preventDefault() stops the browser's default form submission and page refresh.",
-    sourceLabel: "AI-generated",
+    sourceLabel: "Practice Bank",
   },
   {
     id: "prac-js-11",
@@ -279,7 +279,7 @@ export const practiceQuestions = [
     ],
     correctAnswer: 1,
     explanation: "localStorage accepts string keys and string values only, so JSON.stringify converts objects/arrays to text.",
-    sourceLabel: "AI-generated",
+    sourceLabel: "Practice Bank",
   },
   {
     id: "prac-js-12",
@@ -290,7 +290,7 @@ export const practiceQuestions = [
     options: ["JSON.parse()", "JSON.stringify()", "JSON.object()", "Array.from()"],
     correctAnswer: 0,
     explanation: "JSON.parse() reads valid JSON text and reconstructs the JavaScript object or array.",
-    sourceLabel: "AI-generated",
+    sourceLabel: "Practice Bank",
   },
 
   // ===================== PYTHON PROGRAMMING (10 QUESTIONS) =====================
@@ -303,7 +303,7 @@ export const practiceQuestions = [
     options: ["echo()", "console.log()", "print()", "write()"],
     correctAnswer: 2,
     explanation: "Python uses the built-in print() function to output text or values.",
-    sourceLabel: "AI-generated",
+    sourceLabel: "Practice Bank",
   },
   {
     id: "prac-py-2",
@@ -314,7 +314,7 @@ export const practiceQuestions = [
     options: ["//", "#", "--", "/*"],
     correctAnswer: 1,
     explanation: "The hash symbol (#) starts a single-line comment in Python.",
-    sourceLabel: "AI-generated",
+    sourceLabel: "Practice Bank",
   },
   {
     id: "prac-py-3",
@@ -325,7 +325,7 @@ export const practiceQuestions = [
     options: ["int", "float", "str", "bool"],
     correctAnswer: 2,
     explanation: "input() always returns a string (str); convert it using int() or float() for math.",
-    sourceLabel: "AI-generated",
+    sourceLabel: "Practice Bank",
   },
   {
     id: "prac-py-4",
@@ -336,7 +336,7 @@ export const practiceQuestions = [
     options: ["elseif", "else if", "elif", "when"],
     correctAnswer: 2,
     explanation: "Python shortens 'else if' to the keyword elif.",
-    sourceLabel: "AI-generated",
+    sourceLabel: "Practice Bank",
   },
   {
     id: "prac-py-5",
@@ -347,7 +347,7 @@ export const practiceQuestions = [
     options: ["4", "5", "6", "Infinite"],
     correctAnswer: 1,
     explanation: "range(5) generates 0, 1, 2, 3, 4 — five iterations total.",
-    sourceLabel: "AI-generated",
+    sourceLabel: "Practice Bank",
   },
   {
     id: "prac-py-6",
@@ -358,7 +358,7 @@ export const practiceQuestions = [
     options: ["Curly braces { }", "Indentation", "Square brackets [ ]", "Semicolons ;"],
     correctAnswer: 1,
     explanation: "Python uses consistent indentation (typically 4 spaces) to define code blocks.",
-    sourceLabel: "AI-generated",
+    sourceLabel: "Practice Bank",
   },
   {
     id: "prac-py-7",
@@ -369,7 +369,7 @@ export const practiceQuestions = [
     options: ["func", "function", "def", "fn"],
     correctAnswer: 2,
     explanation: "Functions in Python start with def followed by the function name and parentheses.",
-    sourceLabel: "AI-generated",
+    sourceLabel: "Practice Bank",
   },
   {
     id: "prac-py-8",
@@ -380,7 +380,7 @@ export const practiceQuestions = [
     options: ["items.length", "len(items)", "count(items)", "size(items)"],
     correctAnswer: 1,
     explanation: "The built-in len() function returns the length of lists, strings, and dictionaries.",
-    sourceLabel: "AI-generated",
+    sourceLabel: "Practice Bank",
   },
   {
     id: "prac-py-9",
@@ -391,7 +391,7 @@ export const practiceQuestions = [
     options: ["list", "tuple", "dict", "set"],
     correctAnswer: 2,
     explanation: "A dictionary (dict) maps unique keys to values, e.g. {'subject': 'Math', 'score': 90}.",
-    sourceLabel: "AI-generated",
+    sourceLabel: "Practice Bank",
   },
   {
     id: "prac-py-10",
@@ -402,7 +402,7 @@ export const practiceQuestions = [
     options: ["The first item", "The last item", "An error", "The list length"],
     correctAnswer: 1,
     explanation: "Negative index -1 accesses the last element of a Python list.",
-    sourceLabel: "AI-generated",
+    sourceLabel: "Practice Bank",
   },
 
   // ===================== STARTER SETS FOR OTHER SUBJECTS =====================
@@ -415,7 +415,7 @@ export const practiceQuestions = [
     options: ["is", "are", "was", "be"],
     correctAnswer: 1,
     explanation: "With 'neither ... nor', the verb agrees with the closest subject ('students', which is plural).",
-    sourceLabel: "AI-generated",
+    sourceLabel: "Practice Bank",
   },
   {
     id: "prac-eng-2",
@@ -431,7 +431,7 @@ export const practiceQuestions = [
     ],
     correctAnswer: 1,
     explanation: "Past perfect uses 'had + past participle' to show an action completed before another past action.",
-    sourceLabel: "AI-generated",
+    sourceLabel: "Practice Bank",
   },
   {
     id: "prac-eng-3",
@@ -442,7 +442,7 @@ export const practiceQuestions = [
     options: ["See you soon,", "Yours sincerely,", "Cheers,", "Best wishes forever,"],
     correctAnswer: 1,
     explanation: "Use 'Yours sincerely,' when addressing someone by name (e.g. Dear Mr. Kamali). Use 'Yours faithfully,' for Dear Sir/Madam.",
-    sourceLabel: "AI-generated",
+    sourceLabel: "Practice Bank",
   },
   {
     id: "prac-phy-1",
@@ -453,7 +453,7 @@ export const practiceQuestions = [
     options: ["7 N", "12 N", "0.75 N", "1.3 N"],
     correctAnswer: 1,
     explanation: "By Newton's second law, F = m × a = 4 kg × 3 m/s² = 12 N.",
-    sourceLabel: "AI-generated",
+    sourceLabel: "Practice Bank",
   },
   {
     id: "prac-phy-2",
@@ -464,7 +464,7 @@ export const practiceQuestions = [
     options: ["3 A", "8 A", "16 A", "48 A"],
     correctAnswer: 0,
     explanation: "Rearrange to I = V / R = 12 / 4 = 3 A (amperes).",
-    sourceLabel: "AI-generated",
+    sourceLabel: "Practice Bank",
   },
   {
     id: "prac-phy-3",
@@ -475,7 +475,7 @@ export const practiceQuestions = [
     options: ["m", "m/s", "m/s²", "kg·m/s"],
     correctAnswer: 1,
     explanation: "Velocity is displacement per unit time, so its SI unit is meters per second (m/s).",
-    sourceLabel: "AI-generated",
+    sourceLabel: "Practice Bank",
   },
   {
     id: "prac-web-1",
@@ -486,7 +486,7 @@ export const practiceQuestions = [
     options: ["<div>", "<main>", "<nav>", "<aside>"],
     correctAnswer: 1,
     explanation: "<main> represents the dominant content of the document body and helps screen readers jump directly to it.",
-    sourceLabel: "AI-generated",
+    sourceLabel: "Practice Bank",
   },
   {
     id: "prac-web-2",
@@ -497,7 +497,7 @@ export const practiceQuestions = [
     options: ["align-items", "justify-content", "flex-wrap", "place-text"],
     correctAnswer: 1,
     explanation: "justify-content controls alignment along the main axis, while align-items handles the cross axis.",
-    sourceLabel: "AI-generated",
+    sourceLabel: "Practice Bank",
   },
   {
     id: "prac-web-3",
@@ -513,7 +513,7 @@ export const practiceQuestions = [
     ],
     correctAnswer: 1,
     explanation: "Starting with mobile layout keeps the default stylesheet simple and layers extra grid columns on tablet/desktop.",
-    sourceLabel: "AI-generated",
+    sourceLabel: "Practice Bank",
   },
   {
     id: "prac-react-1",
@@ -529,7 +529,7 @@ export const practiceQuestions = [
     ],
     correctAnswer: 1,
     explanation: "Example: <SubjectCard title='Math' /> passes the prop title to SubjectCard.",
-    sourceLabel: "AI-generated",
+    sourceLabel: "Practice Bank",
   },
   {
     id: "prac-react-2",
@@ -540,7 +540,7 @@ export const practiceQuestions = [
     options: ["useState", "useProps", "useHTML", "useStyle"],
     correctAnswer: 0,
     explanation: "useState returns [value, setValue] and triggers a re-render whenever setValue is called.",
-    sourceLabel: "AI-generated",
+    sourceLabel: "Practice Bank",
   },
   {
     id: "prac-react-3",
@@ -556,7 +556,7 @@ export const practiceQuestions = [
     ],
     correctAnswer: 1,
     explanation: "An empty dependency array [] tells React to run the effect once after initial mount.",
-    sourceLabel: "AI-generated",
+    sourceLabel: "Practice Bank",
   },
 
   // ===================== BASIC GRAPHIC DESIGN (3 STARTER QUESTIONS) =====================
@@ -569,7 +569,7 @@ export const practiceQuestions = [
     options: ["Contrast", "Proximity", "Alignment", "Repetition"],
     correctAnswer: 1,
     explanation: "Proximity places related items near each other and separates unrelated groups with white space.",
-    sourceLabel: "AI-generated",
+    sourceLabel: "Practice Bank",
   },
   {
     id: "prac-gd-2",
@@ -580,7 +580,7 @@ export const practiceQuestions = [
     options: ["Monochromatic", "Analogous", "Complementary", "Neutral"],
     correctAnswer: 2,
     explanation: "Complementary colors sit opposite each other (e.g. blue and orange) and create strong contrast.",
-    sourceLabel: "AI-generated",
+    sourceLabel: "Practice Bank",
   },
   {
     id: "prac-gd-3",
@@ -596,7 +596,7 @@ export const practiceQuestions = [
     ],
     correctAnswer: 2,
     explanation: "Size and weight create visual hierarchy so viewers know what to read first.",
-    sourceLabel: "AI-generated",
+    sourceLabel: "Practice Bank",
   },
 
   // ===================== UI/UX DESIGN (3 STARTER QUESTIONS) =====================
@@ -614,7 +614,7 @@ export const practiceQuestions = [
     ],
     correctAnswer: 1,
     explanation: "A persona summarises real user characteristics so design decisions stay focused on the learner's needs.",
-    sourceLabel: "AI-generated",
+    sourceLabel: "Practice Bank",
   },
   {
     id: "prac-ux-2",
@@ -630,7 +630,7 @@ export const practiceQuestions = [
     ],
     correctAnswer: 1,
     explanation: "Low-fidelity wireframes are fast to change, so navigation problems are caught before coding.",
-    sourceLabel: "AI-generated",
+    sourceLabel: "Practice Bank",
   },
   {
     id: "prac-ux-3",
@@ -646,7 +646,7 @@ export const practiceQuestions = [
     ],
     correctAnswer: 2,
     explanation: "Visible focus indicators and sensible tab order let keyboard users see where they are and move predictably.",
-    sourceLabel: "AI-generated",
+    sourceLabel: "Practice Bank",
   },
 
   // ===================== NODE.JS DEVELOPMENT (3 STARTER QUESTIONS) =====================
@@ -664,7 +664,7 @@ export const practiceQuestions = [
     ],
     correctAnswer: 1,
     explanation: "Node.js embeds Chrome's V8 engine and adds server capabilities such as file and network access.",
-    sourceLabel: "AI-generated",
+    sourceLabel: "Practice Bank",
   },
   {
     id: "prac-node-2",
@@ -675,7 +675,7 @@ export const practiceQuestions = [
     options: ["POST", "PUT", "GET", "DELETE"],
     correctAnswer: 2,
     explanation: "GET is a safe, read-only request method; POST creates, PUT updates, and DELETE removes resources.",
-    sourceLabel: "AI-generated",
+    sourceLabel: "Practice Bank",
   },
   {
     id: "prac-node-3",
@@ -691,7 +691,7 @@ export const practiceQuestions = [
     ],
     correctAnswer: 1,
     explanation: "Server-side environment variables keep secrets out of source control and away from browser downloads.",
-    sourceLabel: "AI-generated",
+    sourceLabel: "Practice Bank",
   },
 
   // ===================== DATA STRUCTURES AND ALGORITHMS (3 STARTER QUESTIONS) =====================
@@ -704,7 +704,7 @@ export const practiceQuestions = [
     options: ["Queue", "Stack", "Sorted array", "Dictionary"],
     correctAnswer: 1,
     explanation: "A stack removes the most recently added item first, like a stack of plates.",
-    sourceLabel: "AI-generated",
+    sourceLabel: "Practice Bank",
   },
   {
     id: "prac-dsa-2",
@@ -720,7 +720,7 @@ export const practiceQuestions = [
     ],
     correctAnswer: 0,
     explanation: "Binary search discards half the remaining range each step, which only works on sorted data.",
-    sourceLabel: "AI-generated",
+    sourceLabel: "Practice Bank",
   },
   {
     id: "prac-dsa-3",
@@ -731,7 +731,7 @@ export const practiceQuestions = [
     options: ["O(1)", "O(log n)", "O(n)", "O(n²)"],
     correctAnswer: 2,
     explanation: "Linear search may inspect every one of the n items, so its worst-case time is O(n).",
-    sourceLabel: "AI-generated",
+    sourceLabel: "Practice Bank",
   },
 
   // ===================== MOBILE APPLICATION DEVELOPMENT (3 STARTER QUESTIONS) =====================
@@ -749,7 +749,7 @@ export const practiceQuestions = [
     ],
     correctAnswer: 0,
     explanation: "Cross-platform tools let teams reuse one codebase for multiple mobile operating systems.",
-    sourceLabel: "AI-generated",
+    sourceLabel: "Practice Bank",
   },
   {
     id: "prac-mob-2",
@@ -760,7 +760,7 @@ export const practiceQuestions = [
     options: ["16 px", "24 px", "44 px", "120 px"],
     correctAnswer: 2,
     explanation: "Around 44 px gives most users a comfortable touch target and reduces accidental taps.",
-    sourceLabel: "AI-generated",
+    sourceLabel: "Practice Bank",
   },
   {
     id: "prac-mob-3",
@@ -776,6 +776,6 @@ export const practiceQuestions = [
     ],
     correctAnswer: 1,
     explanation: "Local caching keeps essential notes available during slow or temporarily offline connections.",
-    sourceLabel: "AI-generated",
+    sourceLabel: "Practice Bank",
   },
 ];

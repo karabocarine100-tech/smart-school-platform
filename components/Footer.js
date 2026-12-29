@@ -62,8 +62,9 @@ export default function Footer() {
             <p className="mt-3 text-xs leading-relaxed text-slate-600">
               This prototype uses browser <code className="rounded bg-slate-100 px-1 py-0.5 text-slate-800">localStorage</code>{" "}
               for demo accounts, saved quiz attempts, and content updates. Client-side
-              checks are for demonstration only and are not production security. AI-generated
-              study items are labeled clearly and are not official NESA examination papers.
+              checks are for demonstration only and are not production security. Practice
+              and quiz questions are original revision items and are not official NESA
+              examination papers.
             </p>
           </div>
         </div>

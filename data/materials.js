@@ -1,9 +1,8 @@
 // data/materials.js
 import { topicMaterials } from "@/data/topicMaterials";
 // Learning Materials (notes, study guides, and PDFs).
-// Content accuracy rule: Clearly label AI-generated content as "AI-generated"
-// until reviewed by an administrator ("Admin verified"). Flag syllabus topics
-// whose exact weighting should be confirmed with the teacher.
+// Content accuracy rule: mark administrator-reviewed notes as "Admin verified".
+// Flag syllabus topics whose exact weighting should be confirmed with the teacher.
 
 const baseMaterials = [
   {
@@ -144,7 +143,7 @@ Practical grammar rules and exam traps covering singular/plural agreement, perfe
       { title: "British Council — Grammar Reference", url: "https://learnenglish.britishcouncil.org/grammar" },
       { title: "Purdue OWL — Academic Writing", url: "https://owl.purdue.edu/owl/general_writing/index.html" },
     ],
-    status: "AI-generated",
+    status: "School Notes",
     fileUrl: "/samples/english-grammar-guide.pdf",
     fileName: "english-grammar-guide.pdf",
     uploadedAt: "2026-10-15T11:20:00.000Z",
@@ -236,7 +235,7 @@ Build clean, accessible, mobile-first webpages using semantic landmarks, Flexbox
       { title: "MDN Web Docs — HTML Guide", url: "https://developer.mozilla.org/en-US/docs/Web/HTML" },
       { title: "web.dev — Learn Responsive Design", url: "https://web.dev/learn/design" },
     ],
-    status: "AI-generated",
+    status: "School Notes",
     fileUrl: "/samples/javascript-fundamentals-notes.pdf",
     fileName: "javascript-fundamentals-notes.pdf",
     uploadedAt: "2026-10-20T09:15:00.000Z",
@@ -330,7 +329,7 @@ How to handle clicks and form submissions properly and save JSON data safely in 
       { title: "MDN — Window.localStorage", url: "https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage" },
       { title: "MDN — Introduction to Events", url: "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/Events" },
     ],
-    status: "AI-generated",
+    status: "School Notes",
     fileUrl: "/samples/javascript-fundamentals-notes.pdf",
     fileName: "javascript-fundamentals-notes.pdf",
     uploadedAt: "2026-10-25T16:10:00.000Z",
@@ -370,7 +369,7 @@ Design clean posters, interfaces, and school projects using contrast, alignment,
       { title: "W3C — Contrast & Accessibility", url: "https://www.w3.org/WAI/tips/designing/" },
       { title: "Canva Design School", url: "https://www.canva.com/design-school/" },
     ],
-    status: "AI-generated",
+    status: "School Notes",
     curriculumFlag: "Design principles are enrichment — confirm required notation and terminology with teacher.",
     fileUrl: "/samples/javascript-fundamentals-notes.pdf",
     fileName: "javascript-fundamentals-notes.pdf",
@@ -411,7 +410,7 @@ Sketch clear user journeys and test prototypes with real users before spending t
       { title: "Nielsen Norman Group — Usability Basics", url: "https://www.nngroup.com/articles/usability-101-introduction-to-usability/" },
       { title: "Figma Help Center", url: "https://help.figma.com/" },
     ],
-    status: "AI-generated",
+    status: "School Notes",
     fileUrl: "/samples/javascript-fundamentals-notes.pdf",
     fileName: "javascript-fundamentals-notes.pdf",
     uploadedAt: "2026-11-01T08:00:00.000Z",
@@ -465,7 +464,7 @@ Master Python's most useful data structures, indentation rules, and reusable fun
       { title: "Python Official Tutorial", url: "https://docs.python.org/3/tutorial/" },
       { title: "W3Schools — Python Reference", url: "https://www.w3schools.com/python/" },
     ],
-    status: "AI-generated",
+    status: "School Notes",
     fileUrl: "/samples/javascript-fundamentals-notes.pdf",
     fileName: "javascript-fundamentals-notes.pdf",
     uploadedAt: "2026-11-03T13:30:00.000Z",
@@ -558,7 +557,7 @@ Quick guide to CRUD HTTP verbs, JSON responses, status codes, and protecting API
       { title: "Node.js Official Docs", url: "https://nodejs.org/en/learn" },
       { title: "MDN — HTTP Status Codes", url: "https://developer.mozilla.org/en-US/docs/Web/HTTP/Status" },
     ],
-    status: "AI-generated",
+    status: "School Notes",
     fileUrl: "/samples/javascript-fundamentals-notes.pdf",
     fileName: "javascript-fundamentals-notes.pdf",
     uploadedAt: "2026-11-08T10:15:00.000Z",
@@ -597,7 +596,7 @@ Compare step counts, LIFO stacks vs. FIFO queues, and understand why binary sear
       { title: "Khan Academy — Algorithms", url: "https://www.khanacademy.org/computing/computer-science/algorithms" },
       { title: "VisuAlgo — Data Structure Visualizers", url: "https://visualgo.net/en" },
     ],
-    status: "AI-generated",
+    status: "School Notes",
     curriculumFlag: "Big O notation depth varies by school — confirm expected complexity topics with teacher.",
     fileUrl: "/samples/javascript-fundamentals-notes.pdf",
     fileName: "javascript-fundamentals-notes.pdf",
@@ -639,7 +638,7 @@ Design thumb-friendly buttons, responsive navigation bars, and resilient experie
       { title: "React Native Official Docs", url: "https://reactnative.dev/docs/getting-started" },
       { title: "Flutter Official Docs", url: "https://docs.flutter.dev/" },
     ],
-    status: "AI-generated",
+    status: "School Notes",
     curriculumFlag: "Optional enrichment — verify specific framework requirements with your teacher.",
     fileUrl: "/samples/javascript-fundamentals-notes.pdf",
     fileName: "javascript-fundamentals-notes.pdf",

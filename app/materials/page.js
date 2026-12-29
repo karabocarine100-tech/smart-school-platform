@@ -171,9 +171,9 @@ function MaterialsContent() {
           Study Notes &amp; PDF Guides
         </h1>
         <p className="mt-2 text-sm text-slate-600 sm:text-base">
-          Read clear topic explanations and download revision sheets. Every item shows
-          whether it is <strong className="text-amber-700">AI-generated</strong> or{" "}
-          <strong className="text-emerald-700">Admin verified</strong>.
+          Read clear topic explanations and download revision sheets. Items marked{" "}
+          <strong className="text-emerald-700">Admin verified</strong> have been reviewed
+          by an administrator.
         </p>
       </div>
 
@@ -260,7 +260,7 @@ function MaterialsContent() {
         >
           <option value="all">All Statuses</option>
           <option value="Admin verified">Admin verified</option>
-          <option value="AI-generated">AI-generated</option>
+          <option value="School Notes">School Notes</option>
         </select>
       </div>
 

@@ -2,7 +2,7 @@
 // Separate Interactive Quiz Bank with Easy / Medium / Hard difficulty labels.
 // Kept intentionally separate from Practice Questions so students can practise first
 // and then evaluate their understanding with fresh exam-style quizzes.
-// All quiz items are labeled "AI-generated" (not official NESA examination papers).
+// These are original revision quizzes and are not official NESA examination papers.
 
 export const quizzes = [
   {
@@ -12,7 +12,7 @@ export const quizzes = [
     description:
       "Evaluate your mastery of equations, functions, exponents, logarithms, trigonometry, and probability.",
     durationMinutes: 15,
-    sourceLabel: "AI-generated",
+    sourceLabel: "School Quiz",
     questions: [
       {
         id: "qz-math-1",
@@ -119,7 +119,7 @@ export const quizzes = [
     description:
       "Test your knowledge of ES6 syntax, arrays, objects, functions, DOM events, and browser storage.",
     durationMinutes: 15,
-    sourceLabel: "AI-generated",
+    sourceLabel: "School Quiz",
     questions: [
       {
         id: "qz-js-1",
@@ -224,7 +224,7 @@ export const quizzes = [
     subjectSlug: "python",
     description: "Check your understanding of Python types, conditionals, loops, functions, and collections.",
     durationMinutes: 10,
-    sourceLabel: "AI-generated",
+    sourceLabel: "School Quiz",
     questions: [
       {
         id: "qz-py-1",
@@ -282,7 +282,7 @@ export const quizzes = [
     subjectSlug: "english",
     description: "Short assessment on subject-verb agreement, tenses, vocabulary, and formal writing.",
     durationMinutes: 8,
-    sourceLabel: "AI-generated",
+    sourceLabel: "School Quiz",
     questions: [
       {
         id: "qz-eng-1",
@@ -342,7 +342,7 @@ export const quizzes = [
     subjectSlug: "physics",
     description: "Test core concepts across kinematics, forces, energy, and basic electricity.",
     durationMinutes: 8,
-    sourceLabel: "AI-generated",
+    sourceLabel: "School Quiz",
     questions: [
       {
         id: "qz-phy-1",
@@ -392,7 +392,7 @@ export const quizzes = [
     subjectSlug: "website-development",
     description: "Check your HTML5, CSS layout, accessibility, and responsive design skills.",
     durationMinutes: 8,
-    sourceLabel: "AI-generated",
+    sourceLabel: "School Quiz",
     questions: [
       {
         id: "qz-web-1",
@@ -447,7 +447,7 @@ export const quizzes = [
     subjectSlug: "react",
     description: "Verify your understanding of components, hooks, props vs. state, and the Next.js App Router.",
     durationMinutes: 8,
-    sourceLabel: "AI-generated",
+    sourceLabel: "School Quiz",
     questions: [
       {
         id: "qz-react-1",
@@ -502,7 +502,7 @@ export const quizzes = [
     subjectSlug: "graphic-design",
     description: "Check your grasp of visual hierarchy, contrast, color schemes, typography, and white space.",
     durationMinutes: 8,
-    sourceLabel: "AI-generated",
+    sourceLabel: "School Quiz",
     questions: [
       {
         id: "qz-gd-1",
@@ -567,7 +567,7 @@ export const quizzes = [
     subjectSlug: "ui-ux-design",
     description: "Assess user research, wireframing, prototyping, usability, and accessibility basics.",
     durationMinutes: 8,
-    sourceLabel: "AI-generated",
+    sourceLabel: "School Quiz",
     questions: [
       {
         id: "qz-ux-1",
@@ -637,7 +637,7 @@ export const quizzes = [
     subjectSlug: "nodejs",
     description: "Test the Node.js runtime, npm scripts, REST verbs, status codes, and server-side secrets.",
     durationMinutes: 8,
-    sourceLabel: "AI-generated",
+    sourceLabel: "School Quiz",
     questions: [
       {
         id: "qz-node-1",
@@ -702,7 +702,7 @@ export const quizzes = [
     subjectSlug: "data-structures",
     description: "Review stacks, queues, binary search, sorting ideas, and Big O complexity.",
     durationMinutes: 8,
-    sourceLabel: "AI-generated",
+    sourceLabel: "School Quiz",
     questions: [
       {
         id: "qz-dsa-1",
@@ -757,7 +757,7 @@ export const quizzes = [
     subjectSlug: "mobile-development",
     description: "Check cross-platform concepts, touch-friendly UI, safe areas, and offline awareness.",
     durationMinutes: 8,
-    sourceLabel: "AI-generated",
+    sourceLabel: "School Quiz",
     questions: [
       {
         id: "qz-mob-1",

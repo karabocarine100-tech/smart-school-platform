@@ -3,8 +3,8 @@
 // components/AuthProvider.js
 // Shares the current logged-in user across Navbar, Dashboards, and Pages via React Context.
 // IMPORTANT SECURITY REMINDER:
-// Reading session data from localStorage is for classroom demonstration only.
-// Client-side checks cannot protect real secrets; production apps require server sessions.
+// Session data lives in localStorage; client-side checks cannot protect real
+// secrets, so server-side authentication would be required for production.
 
 import { createContext, useContext, useEffect, useState, useCallback } from "react";
 import {
@@ -80,7 +80,7 @@ export function AuthProvider({ children }) {
    * Registers a new STUDENT account only.
    * Security rule: NEVER trust a role supplied by a public registration form.
    */
-  const registerStudent = useCallback(({ fullName, email, studentClass, password }) => {
+  const registerStudent = useCallback(({ fullName, email, password }) => {
     const normalizedEmail = (email || "").trim().toLowerCase();
     const users = getUsers();
 
@@ -93,9 +93,8 @@ export function AuthProvider({ children }) {
       id: createId("student"),
       fullName: fullName.trim(),
       email: normalizedEmail,
-      password, // Demo only — real apps must hash passwords on the server
+      password, // Stored client-side; real apps must hash passwords on the server
       role: "student", // Always hardcoded to "student" on self-registration
-      studentClass: studentClass.trim(),
       createdAt: new Date().toISOString(),
     };
 

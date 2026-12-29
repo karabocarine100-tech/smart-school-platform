@@ -53,11 +53,6 @@ export default function AdminSidebar() {
           ))}
         </nav>
 
-        <div className="mt-4 hidden rounded-xl border border-amber-200 bg-amber-50 p-3 text-xs leading-relaxed text-amber-800 lg:block">
-          <strong className="block font-semibold">Demo Notice</strong>
-          Admin access uses client-side <code className="font-mono">localStorage</code> for
-          assignment demonstration only.
-        </div>
       </div>
     </aside>
   );

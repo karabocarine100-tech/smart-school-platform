@@ -48,8 +48,7 @@ export default function AdminStudentsPage() {
         (u) =>
           !q ||
           u.fullName.toLowerCase().includes(q) ||
-          u.email.toLowerCase().includes(q) ||
-          (u.studentClass || "").toLowerCase().includes(q)
+          u.email.toLowerCase().includes(q)
       );
   }, [users, searchQuery]);
 
@@ -82,7 +81,6 @@ export default function AdminStudentsPage() {
             ...u,
             fullName: editingStudent.fullName.trim(),
             email: normalizedEmail,
-            studentClass: editingStudent.studentClass.trim(),
           }
         : u
     );
@@ -157,7 +155,7 @@ export default function AdminStudentsPage() {
             </p>
           )}
 
-          <div className="grid gap-4 sm:grid-cols-3">
+          <div className="grid gap-4 sm:grid-cols-2">
             <div>
               <label className="block text-xs font-semibold text-slate-700">Full Name</label>
               <input
@@ -176,17 +174,6 @@ export default function AdminStudentsPage() {
                 value={editingStudent.email}
                 onChange={(e) =>
                   setEditingStudent((p) => ({ ...p, email: e.target.value }))
-                }
-                className="mt-1 w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 outline-none focus:border-indigo-600"
-              />
-            </div>
-            <div>
-              <label className="block text-xs font-semibold text-slate-700">Class</label>
-              <input
-                type="text"
-                value={editingStudent.studentClass}
-                onChange={(e) =>
-                  setEditingStudent((p) => ({ ...p, studentClass: e.target.value }))
                 }
                 className="mt-1 w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 outline-none focus:border-indigo-600"
               />
@@ -212,7 +199,7 @@ export default function AdminStudentsPage() {
             type="search"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder="Search by name, email or class..."
+            placeholder="Search by name or email..."
             className="w-full rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-2 text-sm text-slate-900 outline-none focus:border-indigo-600 focus:bg-white sm:w-72"
           />
         </div>
@@ -221,11 +208,10 @@ export default function AdminStudentsPage() {
           <p className="mt-6 text-sm text-slate-600">No students match your search.</p>
         ) : (
           <div className="mt-4 overflow-x-auto">
-            <table className="w-full min-w-[680px] text-left text-sm">
+            <table className="w-full min-w-[560px] text-left text-sm">
               <thead>
                 <tr className="border-b border-slate-200 text-xs uppercase tracking-wider text-slate-500">
                   <th className="pb-3 pr-4">Student</th>
-                  <th className="pb-3 pr-4">Class</th>
                   <th className="pb-3 pr-4">Quizzes</th>
                   <th className="pb-3 pr-4">Joined</th>
                   <th className="pb-3">Actions</th>
@@ -240,7 +226,6 @@ export default function AdminStudentsPage() {
                         <p className="font-semibold text-slate-900">{student.fullName}</p>
                         <p className="text-xs text-slate-500">{student.email}</p>
                       </td>
-                      <td className="py-3 pr-4 text-slate-600">{student.studentClass || "—"}</td>
                       <td className="py-3 pr-4 text-slate-600">{quizCount}</td>
                       <td className="py-3 pr-4 text-slate-500">{formatDate(student.createdAt)}</td>
                       <td className="py-3">
@@ -252,7 +237,6 @@ export default function AdminStudentsPage() {
                                 id: student.id,
                                 fullName: student.fullName,
                                 email: student.email,
-                                studentClass: student.studentClass || "",
                               })
                             }
                             className="rounded-lg border border-slate-300 px-3 py-1 text-xs font-semibold text-slate-700 hover:bg-slate-100"

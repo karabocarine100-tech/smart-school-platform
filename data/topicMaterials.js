@@ -827,7 +827,7 @@ if (!key) throw new Error("API_KEY is not configured");
 
 KEY POINTS TO REMEMBER
 • Anything shipped to the browser can be read by users — keep secrets server-side.
-• Client-side role checks (like this demo's localStorage auth) are demonstration only, not security.
+• Client-side role checks (like browser-local authentication) are not real security.
 • Validate and parse environment variables at startup with clear error messages.
 • Never paste real keys into screenshots, README files, or assignment documents.
 

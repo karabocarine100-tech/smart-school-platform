@@ -1,5 +1,5 @@
 // components/Footer.js
-// Clean educational footer with quick links and transparent demonstration notice.
+// Clean educational footer with quick links and a storage notice.
 
 import Link from "next/link";
 import AcademicLogo from "@/components/AcademicLogo";
@@ -57,12 +57,11 @@ export default function Footer() {
 
           <div>
             <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-900">
-              Transparency Notice
+              Storage Notice
             </h3>
             <p className="mt-3 text-xs leading-relaxed text-slate-600">
-              This prototype uses browser <code className="rounded bg-slate-100 px-1 py-0.5 text-slate-800">localStorage</code>{" "}
-              for demo accounts, saved quiz attempts, and content updates. Client-side
-              checks are for demonstration only and are not production security. Practice
+              This application uses browser <code className="rounded bg-slate-100 px-1 py-0.5 text-slate-800">localStorage</code>{" "}
+              to save accounts, saved quiz attempts, and content updates. Practice
               and quiz questions are original revision items and are not official NESA
               examination papers.
             </p>

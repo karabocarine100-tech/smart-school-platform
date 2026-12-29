@@ -2,8 +2,8 @@
 
 // app/admin/layout.js
 // Shared layout for all /admin/* pages with role-aware guard and AdminSidebar.
-// SECURITY REMINDER: This client-side role check demonstrates navigation and UI
-// protection only. Real production apps MUST enforce admin checks on the server.
+// SECURITY REMINDER: This client-side role check controls navigation and UI only.
+// A production app must enforce admin checks on the server.
 
 import { Suspense } from "react";
 import Link from "next/link";
@@ -37,7 +37,7 @@ export default function AdminLayout({ children }) {
           <p className="mt-2 text-sm leading-relaxed text-slate-600">
             {user
               ? `You are signed in as a student (${user.fullName}). Students cannot open administrator management pages.`
-              : "Please sign in with the demonstration administrator account to manage subjects, materials, past papers, and students."}
+              : "Please sign in with an administrator account to manage subjects, materials, past papers, and students."}
           </p>
           <div className="mt-6 flex flex-wrap justify-center gap-3">
             <Link
@@ -53,10 +53,6 @@ export default function AdminLayout({ children }) {
               Return Home
             </Link>
           </div>
-          <p className="mt-5 rounded-xl border border-amber-200 bg-amber-50 p-3 text-xs text-amber-800">
-            Reminder: This check runs in the browser using <code className="font-mono">localStorage</code>{" "}
-            and is for assignment demonstration only — not real backend security.
-          </p>
         </div>
       </div>
     );

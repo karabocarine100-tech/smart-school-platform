@@ -22,10 +22,10 @@ It helps students browse school subjects, study learning notes, access past exam
 11. **Responsive Design** — Mobile-first Tailwind CSS layout tested for mobile, tablet, and desktop screens.
 
 ### Four Independent Learning Sections
-- **Section A — Learning Materials (`/materials`)**: Study notes, expandable explanations, sample downloadable PDFs, and clear **`AI-generated`** / **`Admin verified`** labels.
-- **Section B — Past Papers (`/past-papers`)**: Organized by subject and examination year, with honest **`Placeholder template`** notices until verified official PDFs are uploaded.
-- **Section C — Practice Questions (`/practice`)**: Immediate feedback and explanations to learn step by step.
-- **Section D — Quizzes (`/quizzes`)**: Separate evaluation mode with automatic marking and saved score history.
+- **Learning Materials (`/materials`)**: Study notes, expandable explanations, sample downloadable PDFs, and **`Admin verified`** review badges.
+- **Past Papers (`/past-papers`)**: Organized by subject and examination year, with honest **`Placeholder template`** notices until verified official PDFs are uploaded.
+- **Practice Questions (`/practice`)**: Immediate feedback and explanations to learn step by step.
+- **Quizzes (`/quizzes`)**: Separate evaluation mode with automatic marking and saved score history.
 
 ### Administrator Dashboard (`/admin`)
 - **Overview**: Live KPI counts and recent student quiz activity.
@@ -48,7 +48,7 @@ It helps students browse school subjects, study learning notes, access past exam
 
 ---
 
-## Demo Accounts
+## Seeded Accounts
 
 These accounts are seeded automatically on first visit:
 
@@ -57,14 +57,14 @@ These accounts are seeded automatically on first visit:
 | **Student** | `student@smartschool.rw` | `Student123!` |
 | **Administrator** | `admin@smartschool.rw` | `Admin123!` |
 
-> **Security & Storage Notice:** This classroom prototype uses browser `localStorage` for demonstration purposes only. Storing passwords in client-side code or enforcing role checks in the browser is **not production-secure**. Likewise, `localStorage` (~5 MB limit) is not a permanent file server; sample PDFs live in `public/samples/`. Real deployments should use a backend server, database, hashed passwords, server-side sessions, and cloud file storage.
+> **Security & Storage Notice:** This application uses browser `localStorage` for accounts, progress, and content updates. Storing passwords in client-side code or enforcing role checks in the browser is **not production-secure**. Likewise, `localStorage` (~5 MB limit) is not a permanent file server; sample PDFs live in `public/samples/`. Real deployments should use a backend server, database, hashed passwords, server-side sessions, and cloud file storage.
 
 ---
 
 ## Content Accuracy Notice
 
 - No Kinyarwanda content is included in this initial version.
-- AI-generated study notes, practice questions, and quiz items are clearly badged **`AI-generated`** and are **not** official NESA examination questions.
+- Study notes, practice questions, and quiz items are original revision content and are **not** official NESA examination questions.
 - Sample past paper entries are marked **`Placeholder template`** so they are never confused with authentic national examination papers.
 
 ---
@@ -146,7 +146,7 @@ smart-school-platform/
 │   ├── pastPapers.js             # Seeded past paper placeholders
 │   ├── practiceQuestions.js      # Predefined MCQs (12 Math, 12 JS, 10 Python+)
 │   ├── quizzes.js                # Separate quiz bank
-│   ├── seedUsers.js              # Demo student & admin accounts
+│   ├── seedUsers.js              # Seeded student & admin accounts
 │   └── subjects.js               # 12 subjects & topics
 ├── lib/
 │   ├── quizUtils.js              # Auto-marking formula & dashboard stats helpers

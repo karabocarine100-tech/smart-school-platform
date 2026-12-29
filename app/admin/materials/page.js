@@ -182,7 +182,7 @@ export default function AdminMaterialsPage() {
       <div className="rounded-xl border border-amber-200 bg-amber-50 p-4 text-xs leading-relaxed text-amber-900">
         <strong>File Storage Limitation:</strong> Browser{" "}
         <code className="font-mono">localStorage</code> holds only ~5 MB and is not a
-        permanent file server. In this demo, link to sample PDFs in{" "}
+        permanent file server. Link to sample PDFs in{" "}
         <code className="font-mono">/public/samples/</code> or an external URL. Production
         deployments should store uploaded PDFs in cloud storage (e.g. S3, Supabase Storage, or Firebase).
       </div>
@@ -350,7 +350,7 @@ export default function AdminMaterialsPage() {
         <div className="grid gap-4 sm:grid-cols-2">
           <div>
             <label htmlFor="mat-sample" className="block text-sm font-medium text-slate-700">
-              Attach Sample PDF (demo)
+              Attach Sample PDF
             </label>
             <select
               id="mat-sample"

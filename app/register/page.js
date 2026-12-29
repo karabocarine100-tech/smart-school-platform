@@ -11,15 +11,6 @@ import { useState, useEffect } from "react";
 import { useAuth } from "@/components/AuthProvider";
 import { validateRegisterForm } from "@/lib/validation";
 
-const CLASS_OPTIONS = [
-  "Level 3 Software Development",
-  "Level 4 Software Development",
-  "Level 5 Software Development",
-  "Senior 4",
-  "Senior 5",
-  "Senior 6",
-];
-
 export default function RegisterPage() {
   const router = useRouter();
   const { user, registerStudent, isReady } = useAuth();
@@ -27,7 +18,6 @@ export default function RegisterPage() {
   const [form, setForm] = useState({
     fullName: "",
     email: "",
-    studentClass: "Level 5 Software Development",
     password: "",
     confirmPassword: "",
   });
@@ -123,27 +113,6 @@ export default function RegisterPage() {
           </div>
 
           <div>
-            <label htmlFor="reg-class" className="block text-sm font-medium text-slate-700">
-              Class / Program
-            </label>
-            <select
-              id="reg-class"
-              value={form.studentClass}
-              onChange={(e) => updateField("studentClass", e.target.value)}
-              className={inputClass("studentClass")}
-            >
-              {CLASS_OPTIONS.map((cls) => (
-                <option key={cls} value={cls}>
-                  {cls}
-                </option>
-              ))}
-            </select>
-            {errors.studentClass && (
-              <p className="mt-1 text-xs font-medium text-rose-600">{errors.studentClass}</p>
-            )}
-          </div>
-
-          <div>
             <label htmlFor="reg-password" className="block text-sm font-medium text-slate-700">
               Password
             </label>
@@ -194,8 +163,8 @@ export default function RegisterPage() {
         </p>
 
         <p className="mt-5 rounded-xl border border-amber-200 bg-amber-50 p-3 text-xs leading-relaxed text-amber-800">
-          Public registration always creates a <strong>student</strong> account. Data is saved
-          locally in your browser (<code className="font-mono">localStorage</code>) for demo purposes.
+          Registration creates a <strong>student</strong> account. Data is saved locally
+          in your browser (<code className="font-mono">localStorage</code>).
         </p>
       </div>
     </div>

@@ -244,7 +244,7 @@ export default function AdminPastPapersPage() {
           </div>
           <div>
             <label htmlFor="pp-url" className="block text-sm font-medium text-slate-700">
-              PDF File Path or URL (demo)
+              PDF File Path or URL
             </label>
             <input
               id="pp-url"

@@ -146,7 +146,7 @@ export default function StudentDashboardPage() {
       {/* Header */}
       <div className="flex flex-col gap-4 rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:flex-row sm:items-center sm:justify-between sm:p-8">
         <div>
-          <StatusBadge label={user.studentClass || "Student"} tone="indigo" />
+          <StatusBadge label={user.role === "admin" ? "Administrator" : "Student"} tone="indigo" />
           <h1 className="mt-2 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
             Welcome back, {user.fullName}
           </h1>

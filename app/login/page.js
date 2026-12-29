@@ -1,7 +1,7 @@
 "use client";
 
 // app/login/page.js
-// Validated login form for students and the demonstration administrator.
+// Validated login form for students and the administrator.
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -46,13 +46,6 @@ export default function LoginPage() {
     router.push(result.user.role === "admin" ? "/admin" : "/dashboard");
   };
 
-  const fillDemo = (demoEmail, demoPass) => {
-    setEmail(demoEmail);
-    setPassword(demoPass);
-    setErrors({});
-    setFormError("");
-  };
-
   return (
     <div className="mx-auto max-w-md px-4 py-12 sm:py-16">
       <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
@@ -80,7 +73,7 @@ export default function LoginPage() {
                 setEmail(e.target.value);
                 if (errors.email) setErrors((prev) => ({ ...prev, email: "" }));
               }}
-              placeholder="student@smartschool.rw"
+              placeholder="you@example.com"
               className={`mt-1.5 w-full rounded-xl border px-3.5 py-2.5 text-sm text-slate-900 outline-none transition-colors focus:border-indigo-600 ${
                 errors.email ? "border-rose-400 bg-rose-50/40" : "border-slate-300 bg-white"
               }`}
@@ -128,30 +121,10 @@ export default function LoginPage() {
           </Link>
         </p>
 
-        {/* Demo credentials helper */}
-        <div className="mt-6 rounded-xl border border-slate-200 bg-slate-50 p-4 text-xs text-slate-600">
-          <p className="font-semibold text-slate-800">Demo Accounts (localStorage prototype)</p>
-          <div className="mt-2.5 flex flex-col gap-2">
-            <button
-              type="button"
-              onClick={() => fillDemo("student@smartschool.rw", "Student123!")}
-              className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-left hover:border-indigo-400"
-            >
-              <strong className="text-slate-900">Student:</strong> student@smartschool.rw / Student123!
-            </button>
-            <button
-              type="button"
-              onClick={() => fillDemo("admin@smartschool.rw", "Admin123!")}
-              className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-left hover:border-indigo-400"
-            >
-              <strong className="text-slate-900">Admin:</strong> admin@smartschool.rw / Admin123!
-            </button>
-          </div>
-          <p className="mt-2.5 leading-relaxed text-amber-800">
-            Note: Client-side <code className="font-mono">localStorage</code> authentication is
-            for classroom demonstration only and is not secure for production use.
-          </p>
-        </div>
+        <p className="mt-6 rounded-xl border border-slate-200 bg-slate-50 p-3 text-xs leading-relaxed text-slate-600">
+          Accounts and progress are stored in this browser&apos;s{" "}
+          <code className="font-mono">localStorage</code>.
+        </p>
       </div>
     </div>
   );

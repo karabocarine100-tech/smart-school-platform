@@ -179,6 +179,5 @@ smart-school-platform/
 - **Student Name:** UMUSANASE KARABO Carine
 - **Class:** L5 SOD A
 - **School:** World Mission High School
-- **Program:** Level 5 Software Development
 - **GitHub Username:** [karabocarine100-tech](https://github.com/karabocarine100-tech)
 - **Repository:** [https://github.com/karabocarine100-tech/smart-school-platform.git](https://github.com/karabocarine100-tech/smart-school-platform.git)

@@ -3,13 +3,31 @@
 /* Class-based Light / Dark Mode (toggled by components/ThemeProvider.js) */
 @custom-variant dark (&:where(.dark, .dark *));
 
+/* Trust-first blue brand palette.
+   The UI uses the indigo utility scale as its primary accent; remapping that
+   scale here gives every button, link, badge, tint, border, and gradient a
+   calm, professional institutional blue without a violet cast. */
+@theme {
+  --color-indigo-50: #eef6ff;
+  --color-indigo-100: #d9ebff;
+  --color-indigo-200: #b6d8fc;
+  --color-indigo-300: #86bcf7;
+  --color-indigo-400: #4d9ae8;
+  --color-indigo-500: #2b7fd0;
+  --color-indigo-600: #1b68b3;
+  --color-indigo-700: #155596;
+  --color-indigo-800: #104476;
+  --color-indigo-900: #0b3660;
+  --color-indigo-950: #07223f;
+}
+
 :root {
   --background: #f8fafc;
   --foreground: #0f172a;
   --surface: #ffffff;
   --border: #e2e8f0;
-  --primary: #1e3a8a;
-  --primary-hover: #1e40af;
+  --primary: #0b3660;
+  --primary-hover: #104476;
 }
 
 .dark {
@@ -41,7 +59,7 @@ body {
 
 /* Smooth focus visibility for keyboard accessibility */
 :focus-visible {
-  outline: 2px solid #2563eb;
+  outline: 2px solid #2b7fd0;
   outline-offset: 2px;
 }
 
@@ -66,23 +84,23 @@ body {
 .dark .border-slate-300 { border-color: #283851; }
 .dark .divide-slate-200 > :not(:last-child) { border-color: #283851; }
 
-/* Indigo */
-.dark .bg-indigo-900 { background-color: #1d4ed8; }
-.dark .hover\:bg-indigo-800:hover { background-color: #2563eb; }
-.dark .bg-indigo-50 { background-color: #1e2b4a; }
-.dark .bg-indigo-50\/40 { background-color: rgb(30 43 74 / 0.4); }
-.dark .bg-indigo-50\/50 { background-color: rgb(30 43 74 / 0.5); }
-.dark .bg-indigo-50\/70 { background-color: rgb(30 43 74 / 0.7); }
+/* Trust-first blue (primary brand scale) */
+.dark .bg-indigo-900 { background-color: #1b68b3; }
+.dark .hover\:bg-indigo-800:hover { background-color: #2375c4; }
+.dark .bg-indigo-50 { background-color: #10263d; }
+.dark .bg-indigo-50\/40 { background-color: rgb(16 38 61 / 0.4); }
+.dark .bg-indigo-50\/50 { background-color: rgb(16 38 61 / 0.5); }
+.dark .bg-indigo-50\/70 { background-color: rgb(16 38 61 / 0.7); }
 .dark .bg-indigo-100,
-.dark .hover\:bg-indigo-100:hover { background-color: #283962; }
+.dark .hover\:bg-indigo-100:hover { background-color: #16324f; }
 .dark .text-indigo-950,
 .dark .text-indigo-900,
 .dark .text-indigo-900\/80,
-.dark .text-indigo-800 { color: #c7d2fe; }
-.dark .text-indigo-700 { color: #a5b4fc; }
+.dark .text-indigo-800 { color: #bfdbfe; }
+.dark .text-indigo-700 { color: #93c5fd; }
 .dark .border-indigo-100,
 .dark .border-indigo-200,
-.dark .border-indigo-300 { border-color: #3b4f7a; }
+.dark .border-indigo-300 { border-color: #26476b; }
 
 /* Emerald */
 .dark .bg-emerald-50 { background-color: #0e2f26; }

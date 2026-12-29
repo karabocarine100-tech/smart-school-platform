@@ -559,7 +559,7 @@ Practical checks:
 • Test with zoom to 200% and on a 360 px-wide screen.
 
 WORKED EXAMPLE
-An image-only icon button with no accessible name fails screen-reader users. Fix: add aria-label="Open menu" and a visible focus outline (e.g. outline: 2px solid #2563eb).
+An image-only icon button with no accessible name fails screen-reader users. Fix: add aria-label="Open menu" and a visible focus outline (e.g. outline: 2px solid #1b68b3).
 
 KEY POINTS TO REMEMBER
 • Accessibility is not an optional extra; it improves usability for everyone.

@@ -159,7 +159,8 @@ smart-school-platform/
 │   └── samples/                        # Sample downloadable PDFs
 ├── screenshots/                        # Desktop & mobile UI captures (light/dark)
 ├── docs/
-│   └── technical-report.md             # Technical report & verification summary
+│   ├── technical-report.pdf            # Formatted printable technical report (8 pages)
+│   └── technical-report.md             # Editable Markdown source
 └── README.md
 ```
 
@@ -167,7 +168,8 @@ smart-school-platform/
 
 ## Documentation & Screenshots
 
-- [Technical Report](docs/technical-report.md) — architecture, requirements mapping, verification, and honest limitations.
+- [Technical Report (PDF)](docs/technical-report.pdf) — formatted printable document covering architecture, requirements mapping, verification, and honest limitations.
+- [Technical Report (Markdown)](docs/technical-report.md) — editable source of the report.
 - [Screenshots](screenshots/) — desktop and mobile captures of the student and administrator interfaces.
 
 ---
